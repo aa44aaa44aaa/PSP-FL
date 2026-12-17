@@ -66,6 +66,17 @@ The Go works the same way, but games go on its internal storage or the Memory St
 the `PSP` folder to whichever one you use. PSP-FL saves your songs and finds your sounds next to the
 app, wherever it's installed.
 
+## PS Vita (Adrenaline)
+
+PSP-FL runs on a modded Vita through Adrenaline, the PSP mode for the Vita.
+
+1. Connect the Vita to your computer with VitaShell (USB or FTP).
+2. Copy the `PSP` folder from the zip into `ux0:pspemu/`, so the app ends up in
+   `ux0:pspemu/PSP/GAME/PSPFL/EBOOT.PBP`.
+3. Start Adrenaline, then go to Game > Memory Stick and open PSP-FL.
+
+Your sounds, songs and exports go in the same `PSPFL` folder inside `ux0:pspemu/PSP/GAME/`.
+
 ## PPSSPP (emulator)
 
 1. Unzip the download.
