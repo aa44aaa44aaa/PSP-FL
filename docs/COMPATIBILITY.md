@@ -7,7 +7,7 @@
 | PSP-2000 (Slim) | Works | Built and tested on this one. |
 | PSP-3000 (Brite) | Should work | Same 64 MB of memory as the 2000. Not tested yet. |
 | PSP Go (N1000) | Should work | Install to internal storage or the Memory Stick Micro. Not tested yet. |
-| PSP-1000 (Fat) | Probably won't start | PSP-FL is built for the 64 MB models and the 1000 only has 32 MB. Not tested. |
+| PSP-1000 (Fat) | Works | Reported working smoothly by a user. It has 32 MB of memory instead of 64, so very big projects or sample sets may run out sooner. |
 | PSP Street (E1000) | Should work | Same memory as the 3000. Not tested yet. |
 | PS Vita / PS TV | Not tested | Might run through Adrenaline. If you try it, tell us in an issue. |
 

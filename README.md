@@ -40,7 +40,7 @@ don't get touched.
 |---|---|
 | PSP-2000 | Works. This is what it was built and tested on. |
 | PSP-3000, PSP Go, PSP Street | Should work. Not tested yet. |
-| PSP-1000 | Probably won't start: it has 32 MB of memory and PSP-FL is built for the 64 MB models. |
+| PSP-1000 | Works, reported by a user. It has half the memory of later models, so very big projects or sample sets may hit the limit sooner. |
 | PS Vita (Adrenaline) | Not tested yet. |
 | PPSSPP | Runs. Good for trying it out before you copy it to a PSP. |
 
