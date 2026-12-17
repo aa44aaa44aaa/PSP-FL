@@ -34,7 +34,8 @@ Connection instead. Everything else works the same.
 
 | Emulator | Status | Notes |
 |---|---|---|
-| PPSSPP (Windows, Mac, Linux, Android) | Runs | Good for trying it out. Timing and latency feel different from a real PSP. |
+| PPSSPP (Windows, Mac, Linux) | Runs | Good for trying it out. Timing and latency feel different from a real PSP. |
+| PPSSPP (Android phones and handhelds) | Works | Reported running by a user on a dual-screen Android handheld. |
 | PPSSPP (iOS) | Should run | Not tested yet. |
 
 USB mode doesn't do anything in an emulator: put sounds straight into the `PSPFL` folder on your

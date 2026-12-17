@@ -42,7 +42,7 @@ don't get touched.
 | PSP-3000, PSP Go, PSP Street | Should work. Not tested yet. |
 | PSP-1000 | Works, reported by a user. It has half the memory of later models, so very big projects or sample sets may hit the limit sooner. |
 | PS Vita (Adrenaline) | Works on the PS Vita 2000 (Slim), reported by a user. |
-| PPSSPP | Runs. Good for trying it out before you copy it to a PSP. |
+| PPSSPP | Runs, including on Android handhelds (reported by a user on a dual-screen Android handheld). Good for trying it out before you copy it to a PSP. |
 
 It needs custom firmware (ARK-4 or PRO). Firmware, emulator and file-format details are in
 [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md). If you try it on something that isn't tested yet,
