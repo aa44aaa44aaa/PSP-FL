@@ -544,6 +544,35 @@ void ui_wave16(Surf *s, int x, int y, int w, int h, const int8_t *wave, Col c)
     }
 }
 
+void ui_wave16_slice(Surf *s, int x, int y, int w, int h, const int8_t *wave, int x0, int fullW, uint32_t offQ8, uint32_t clipBarsQ8, uint32_t realBarsQ8, Col c)
+{
+    if (!wave || w < 2 || fullW < 2 || !realBarsQ8 || !clipBarsQ8) return;
+    int mid = y + h / 2, endDrawn = 0;
+    for (int i = 0; i < w; i++) {
+        int px = x + i, rel = px - x0;
+        if (rel < 0) rel = 0;
+        uint64_t barQ8 = offQ8 + ((uint64_t)rel * clipBarsQ8) / (uint32_t)fullW;
+        if (barQ8 >= realBarsQ8) {
+            if (!endDrawn && i > 0) {
+                gfx_vline(s, px, y, h, gfx_mix(c, HEXC(0xFFFFFF), 6));
+                endDrawn = 1;
+            }
+            continue;
+        }
+        int b = (int)((barQ8 * 128u) / realBarsQ8);
+        if (b < 0) b = 0;
+        if (b > 127) b = 127;
+        int lo = wave[b * 2], hi = wave[b * 2 + 1];
+        int y0 = mid - hi * (h / 2) / 128, y1 = mid - lo * (h / 2) / 128;
+        if (y1 < y0) {
+            int t = y0;
+            y0 = y1;
+            y1 = t;
+        }
+        gfx_vline(s, px, y0, y1 - y0 + 1, c);
+    }
+}
+
 void ui_icon(Surf *s, int x, int y, int ic, Col c)
 {
     switch (ic) {

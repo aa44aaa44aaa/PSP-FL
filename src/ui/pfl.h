@@ -19,7 +19,7 @@ typedef struct {
     int L, R;
 } In;
 
-enum { OV_NONE = 0, OV_CHAN, OV_MENU, OV_FILES, OV_KB, OV_SYRUM, OV_HELP, OV_CHORD, OV_GB, OV_SETTINGS, OV_THEME, OV_PATMENU, OV_COLOUR, OV_USB, OV_AUTOTGT, OV_AUTO };
+enum { OV_NONE = 0, OV_CHAN, OV_MENU, OV_FILES, OV_KB, OV_SYRUM, OV_HELP, OV_CHORD, OV_GB, OV_SETTINGS, OV_THEME, OV_PATMENU, OV_COLOUR, OV_USB, OV_AUTOTGT, OV_AUTO, OV_CLIPMENU };
 enum { COL_CHANNEL = 0, COL_PATTERN, COL_TRACK };
 
 #define TB_H 22
@@ -65,9 +65,9 @@ typedef struct {
 
     int rkRow, rkCol, rkScroll, rkPage;
     int prKey, prTick, prLowKey, prScroll, prSnap, prLen, prVel;
-    int plTrack, plBar, plScroll, plBrush, plTScroll;
+    int plTrack, plBar, plScroll, plBrush, plTScroll, plAudioCh;
     int mxSel, mxRow;
-    int brSel, brScroll;
+    int brSel, brScroll, brDropPl;
     int syPage, sySel;
     int chSel;
     int chord, sndTarget;
@@ -90,6 +90,9 @@ void act_set_pattern(App *a, int pat);
 void act_select_channel(App *a, int ch);
 int act_add_channel(App *a, int type, int which);
 int act_load_sample(App *a, int ch, const char *path);
+int act_audio_clip_bars(const App *a, int ch);
+uint32_t act_audio_real_bars_q8(const App *a, int ch);
+int act_drop_wav_to_playlist(App *a, const char *path);
 int act_apply_bank(App *a, int ch, int bank, int inst, int addNew);
 int act_apply_synth(App *a, int ch, int menuPos, int addNew);
 int act_load_kit(App *a, const char *dir);
@@ -125,6 +128,7 @@ void ui_scroll(Surf *s, int x, int y, int h, int first, int vis, int total);
 void ui_fruit(Surf *s, int x, int y);
 void ui_fruit_s(Surf *s, int x, int y);
 void ui_wave16(Surf *s, int x, int y, int w, int h, const int8_t *wave, Col c);
+void ui_wave16_slice(Surf *s, int x, int y, int w, int h, const int8_t *wave, int x0, int fullW, uint32_t offQ8, uint32_t clipBarsQ8, uint32_t realBarsQ8, Col c);
 void ui_icon(Surf *s, int x, int y, int icon, Col c);
 void ui_focus(Surf *s, int x, int y, int w, int h);
 void ui_shadow(Surf *s, int x, int y, int w, int h, int a16);
@@ -215,6 +219,9 @@ int browser_usb_end(void);
 void patmenu_open(App *a);
 void patmenu_draw(App *a, Surf *s);
 void patmenu_input(App *a, In *in);
+void clipmenu_open(App *a, int ci);
+void clipmenu_draw(App *a, Surf *s);
+void clipmenu_input(App *a, In *in);
 void colour_open(App *a, int target, int idx);
 void colour_draw(App *a, Surf *s);
 void colour_input(App *a, In *in);

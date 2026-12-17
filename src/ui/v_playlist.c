@@ -212,7 +212,8 @@ void pl_draw(App *a, Surf *s)
         if (cx1 - cx0 > 16) ui_text_box(s, F_SMALL, cx0 + 3, y + 2, cx1 - cx0 - 6, 10, ui_fit(F_SMALL, nm, cx1 - cx0 - 6), HEXC(0x14191B), AL_L);
         if (audio) {
             const int8_t *w = audio_wave(c->pat);
-            if (w) ui_wave16(s, cx0 + 1, y + 12, cx1 - cx0 - 2, PL_RH - 15, w, HEXC(0x1E3440));
+            if (w) ui_wave16_slice(s, cx0 + 1, y + 12, cx1 - cx0 - 2, PL_RH - 15, w, x0 + 1, x1 - x0 - 2,
+                (uint32_t)c->off << 8, (uint32_t)bars << 8, act_audio_real_bars_q8(a, c->pat), HEXC(0x1E3440));
         } else if (x0 >= PL_GX && x1 <= PL_GX + PL_GW) mini(s, p, c->pat, x0 + 2, y + 13, x1 - x0 - 4, PL_RH - 17, bars);
     }
 
@@ -244,15 +245,21 @@ void pl_draw(App *a, Surf *s)
     if (a->plBar >= a->plScroll && a->plBar < a->plScroll + PL_VIS) {
         int x = PL_GX + (a->plBar - a->plScroll) * PL_BW, y = PL_Y + (a->plTrack - a->plTScroll) * PL_RH;
         int ci = clip_here(a), ai = engine_auto_at(p, a->plTrack, a->plBar);
-        int w = ci >= 0 ? engine_clip_bars(p, &p->clips[ci]) * PL_BW : engine_pattern_bars(p, a->plBrush) * PL_BW;
+        int audioBrush = (a->plAudioCh >= 0 && a->plAudioCh < p->numChannels && p->ch[a->plAudioCh].type == CH_SAMPLER) ? a->plAudioCh : -1;
+        int w = ci >= 0 ? engine_clip_bars(p, &p->clips[ci]) * PL_BW
+            : (audioBrush >= 0 ? act_audio_clip_bars(a, audioBrush) : engine_pattern_bars(p, a->plBrush)) * PL_BW;
         if (ci >= 0) x = PL_GX + (p->clips[ci].bar - a->plScroll) * PL_BW;
         if (ai >= 0 && ci < 0) w = p->autos[ai].len * PL_BW, x = PL_GX + (p->autos[ai].bar - a->plScroll) * PL_BW;
         int r = x + w;
         if (x < PL_GX) x = PL_GX;
         if (r > PL_GX + PL_GW) r = PL_GX + PL_GW;
         w = r - x;
-        if (ci < 0 && ai < 0) gfx_blend(s, x + 1, y + 1, w - 1, PL_RH - 2, PAT_COL(p->pat[a->plBrush].color), 5);
+        if (ci < 0 && ai < 0) gfx_blend(s, x + 1, y + 1, w - 1, PL_RH - 2, audioBrush >= 0 ? HEXC(0x4E7A8C) : PAT_COL(p->pat[a->plBrush].color), 5);
         ui_focus(s, x - 1, y, w + 2, PL_RH);
+        if (ci >= 0 && a->plBar > p->clips[ci].bar) {
+            int rx = PL_GX + (a->plBar - a->plScroll) * PL_BW;
+            if (rx > PL_GX && rx < PL_GX + PL_GW) gfx_vline(s, rx, y + 1, PL_RH - 2, C_ACCENT);
+        }
     }
     if (a->tr.playing && p->songMode) {
         int x = PL_GX + (a->tr.bar - a->plScroll) * PL_BW + (a->tr.step % 16) * PL_BW / 16;
@@ -272,6 +279,20 @@ void pl_input(App *a, In *in)
     Project *p = &a->proj;
     int ci = clip_here(a);
     if (in->R) {
+        if (ci >= 0 && (in->down & BT_TRI)) {
+            if (a->plBar > p->clips[ci].bar) {
+                hist_push(a);
+                app_lock();
+                int nc = engine_clip_split(p, ci, a->plBar);
+                app_unlock();
+                if (nc >= 0) {
+                    char msg[64];
+                    snprintf(msg, sizeof(msg), "Cut clip at bar %d (L+\x0F undo)", a->plBar + 1);
+                    app_status(a, msg);
+                } else app_status(a, "Playlist is full");
+            } else app_status(a, "Move inside the clip to cut it");
+            return;
+        }
         if (ci >= 0 && (in->rep & (BT_LEFT | BT_RIGHT | BT_UP | BT_DOWN))) {
             Clip k = p->clips[ci];
             int nb = k.bar + ((in->rep & BT_RIGHT) ? 1 : (in->rep & BT_LEFT) ? -1 : 0);
@@ -333,7 +354,10 @@ void pl_input(App *a, In *in)
             app_unlock();
             app_status(a, "Automation clip deleted");
         }
-        if (in->down & BT_TRI) patmenu_open(a);
+        if (in->down & BT_TRI) {
+        if (ci >= 0 && (p->clips[ci].flags & CLIP_AUDIO)) clipmenu_open(a, ci);
+        else patmenu_open(a);
+    }
         if (in->stickX) {
             static int acc;
             acc += in->stickX;
@@ -356,21 +380,30 @@ void pl_input(App *a, In *in)
         if (ci >= 0) {
             Clip *c = &p->clips[ci];
             if (!(c->flags & CLIP_AUDIO)) {
+                a->plAudioCh = -1;
                 a->plBrush = c->pat;
                 act_set_pattern(a, c->pat);
-            } else audio_trigger(c->pat, 0);
+            } else {
+                audio_trigger(c->pat, 0);
+                a->plAudioCh = c->pat;
+                char msg[64];
+                snprintf(msg, sizeof(msg), "Audio brush: %s (L+\x1E: patterns)", p->ch[c->pat].name);
+                app_status(a, msg);
+            }
         } else {
-            int r = 0, nb = engine_pattern_bars(p, a->plBrush);
+            int audioBrush = (a->plAudioCh >= 0 && a->plAudioCh < p->numChannels && p->ch[a->plAudioCh].type == CH_SAMPLER) ? a->plAudioCh : -1;
+            int r = 0, nb = audioBrush >= 0 ? act_audio_clip_bars(a, audioBrush) : engine_pattern_bars(p, a->plBrush);
             for (int b = 0; b < nb; b++)
                 if (engine_auto_at(p, a->plTrack, a->plBar + b) >= 0) r = -1;
             if (r == 0) {
                 hist_push(a);
                 app_lock();
-                r = engine_clip_add(p, a->plTrack, a->plBar, a->plBrush);
+                r = audioBrush >= 0 ? engine_clip_add_audio(p, a->plTrack, a->plBar, audioBrush, nb)
+                                    : engine_clip_add(p, a->plTrack, a->plBar, a->plBrush);
                 app_unlock();
             }
             if (r < 0) app_status(a, "No room for the clip here");
-            else a->plBar += engine_pattern_bars(p, a->plBrush) - 1;
+            else a->plBar += nb - 1;
         }
     }
     if ((in->down & BT_CIR) && ci >= 0) {
@@ -379,7 +412,10 @@ void pl_input(App *a, In *in)
         engine_clip_remove(p, ci);
         app_unlock();
     }
-    if (in->down & BT_TRI) patmenu_open(a);
+    if (in->down & BT_TRI) {
+        if (ci >= 0 && (p->clips[ci].flags & CLIP_AUDIO)) clipmenu_open(a, ci);
+        else patmenu_open(a);
+    }
     if (in->stickX && ci >= 0) {
         static int acc;
         acc += in->stickX;

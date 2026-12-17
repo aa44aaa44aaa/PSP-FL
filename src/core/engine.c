@@ -262,6 +262,29 @@ int engine_clip_split(Project *p, int idx, int at)
     return -1;
 }
 
+int engine_clip_trim_start(Project *p, int idx, int delta)
+{
+    if (idx < 0 || idx >= DSFL_MAX_CLIPS || !p->clips[idx].used) return 0;
+    Clip *c = &p->clips[idx];
+    int len = engine_clip_bars(p, c);
+    if (delta > 0) {
+        if (len <= 1 || c->off >= 255) return 0;
+        c->bar++;
+        c->off++;
+        c->len = (uint8_t)(len - 1);
+        return 1;
+    }
+    if (delta < 0) {
+        if (c->off == 0 || c->bar == 0 || len >= 64) return 0;
+        if (engine_clip_at(p, c->track, c->bar - 1) >= 0 || engine_auto_at(p, c->track, c->bar - 1) >= 0) return 0;
+        c->bar--;
+        c->off--;
+        c->len = (uint8_t)(len + 1);
+        return 1;
+    }
+    return 0;
+}
+
 int engine_channel_delete(Project *p, int ch)
 {
     if (ch < 0 || ch >= p->numChannels || p->numChannels <= 1) return 0;
@@ -566,8 +589,10 @@ HOT void transport_tick(Transport *t, const Project *p, const SeqOut *out)
             uint32_t offT = (uint32_t)c->off * DSFL_TICKS_PER_BAR;
             if (c->flags & CLIP_AUDIO) {
                 int resume = t->abs == 0 || jumped;
-                if ((lt == 0 || resume) && c->pat < p->numChannels && engine_channel_audible(p, c->pat) && out->audio)
-                    out->audio(out->user, c->pat, lt + offT);
+                uint32_t clipLenT = (uint32_t)engine_clip_bars(p, c) * DSFL_TICKS_PER_BAR;
+                uint32_t remT = clipLenT > lt ? clipLenT - lt : 0;
+                if ((lt == 0 || resume) && remT > 0 && c->pat < p->numChannels && engine_channel_audible(p, c->pat) && out->audio)
+                    out->audio(out->user, c->pat, lt + offT, remT);
                 continue;
             }
             uint32_t plen = (uint32_t)p->pat[c->pat].lenSteps * DSFL_TICKS_PER_STEP;

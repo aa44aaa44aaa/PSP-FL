@@ -321,7 +321,7 @@ void br_draw(App *a, Surf *s)
     if (a->brSel >= s_count) a->brSel = s_count - 1;
     if (a->brSel < 0) a->brSel = 0;
     a->brScroll = ui_keep_visible(a->brSel, a->brScroll, TR_ROWS, s_count);
-    ui_window(s, WIN_X, WIN_Y, WIN_W, WIN_H, "Browser - All", "PSP/GAME/PSPFL");
+    ui_window(s, WIN_X, WIN_Y, WIN_W, WIN_H, a->brDropPl ? "Browser - Drop WAV to Playlist" : "Browser - All", "PSP/GAME/PSPFL");
     gfx_fill(s, TR_X, IN_Y, TR_W + 2, IN_B - IN_Y + 1, C_WINBG2);
     for (int r = 0; r < TR_ROWS; r++) {
         int i = a->brScroll + r;
@@ -379,6 +379,7 @@ void br_draw(App *a, Surf *s)
     char xb[48];
     if (n && (n->kind == N_ROOT || n->kind == N_DIR || n->kind == N_BANK)) xs = n->open ? "\x0E close folder" : "\x0E open folder";
     else if (n && n->kind == N_SONG) xs = "\x0E open this song";
+    else if (a->brDropPl && n && n->kind == N_WAV) xs = "\x0E drop WAV to playlist";
     else if (tg >= 0) {
         snprintf(xb, sizeof(xb), "\x0E replace %s's sound", a->proj.ch[tg].name);
         xs = xb;
@@ -387,6 +388,7 @@ void br_draw(App *a, Surf *s)
     y += 17;
     const char *ts = "";
     if (n && (n->kind == N_DIR || (n->kind == N_ROOT && n->root == R_DRUMS))) ts = "\x10 load folder as a kit";
+    else if (!a->brDropPl && n && n->kind == N_WAV) ts = "\x10 drop WAV to playlist";
 
     ui_text_box(s, F_SMALL, PV_X + 6, y, PV_W - 12, 16, ts, C_TEXT, AL_L);
     y += 17;
@@ -501,7 +503,11 @@ void br_input(App *a, In *in)
                 moved = 1;
                 break;
             }
-        if ((in->down & BT_CIR) && n->depth == 0) act_set_screen(a, SC_RACK);
+        if ((in->down & BT_CIR) && n->depth == 0) {
+            int backPl = a->brDropPl;
+            a->brDropPl = 0;
+            act_set_screen(a, backPl ? SC_PLAYLIST : SC_RACK);
+        }
     } else if (((in->rep & BT_LEFT) || (in->down & BT_CIR)) && folder && n->open) {
         if (n->kind == N_ROOT) s_rootOpen[n->root] = 0;
         else toggle_dir(n->path);
@@ -512,10 +518,13 @@ void br_input(App *a, In *in)
             if (n->kind == N_ROOT) s_rootOpen[n->root] ^= 1;
             else toggle_dir(n->path);
             s_dirty = 1;
+        } else if (a->brDropPl && n->kind == N_WAV) {
+            act_drop_wav_to_playlist(a, n->path);
         } else load(a, n, target(a) < 0);
     }
     if (in->down & BT_TRI) {
-        if (n->kind == N_DIR) act_load_kit(a, n->path);
+        if (n->kind == N_WAV) act_drop_wav_to_playlist(a, n->path);
+        else if (n->kind == N_DIR) act_load_kit(a, n->path);
         else if (n->kind == N_ROOT && n->root == R_DRUMS)
             for (int k = 0; k < KIT_COUNT; k++) {
                 Node t = { N_KIT, 1, 0, R_DRUMS, (int16_t)k, "", "" };

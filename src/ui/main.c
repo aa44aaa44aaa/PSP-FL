@@ -208,6 +208,11 @@ static void draw_hints(App *a, Surf *s)
         ui_hints(s, pm, 3);
         return;
     }
+    if (a->overlay == OV_CLIPMENU) {
+        static const char *const cm[] = { "\x1E""pick", "\x1F""adjust", "\x0E""ok", "\x0F""close" };
+        ui_hints(s, cm, 4);
+        return;
+    }
     if (a->overlay == OV_COLOUR) {
         static const char *const cp[] = { "\x05""pick", "\x0E""use it", "\x0F""cancel" };
         ui_hints(s, cp, 3);
@@ -284,6 +289,7 @@ static void draw_all(App *a)
     case OV_SETTINGS: settings_draw(a, s); break;
     case OV_THEME: theme_draw(a, s); break;
     case OV_PATMENU: patmenu_draw(a, s); break;
+    case OV_CLIPMENU: clipmenu_draw(a, s); break;
     case OV_COLOUR: colour_draw(a, s); break;
     case OV_USB: usb_draw(a, s); break;
     case OV_AUTOTGT: autotgt_draw(a, s); break;
@@ -411,6 +417,7 @@ static void handle(App *a, In *in)
     case OV_SETTINGS: settings_input(a, in); return;
     case OV_THEME: theme_input(a, in); return;
     case OV_PATMENU: patmenu_input(a, in); return;
+    case OV_CLIPMENU: clipmenu_input(a, in); return;
     case OV_COLOUR: colour_input(a, in); return;
     case OV_USB: usb_input(a, in); return;
     case OV_AUTOTGT: autotgt_input(a, in); return;
@@ -419,6 +426,7 @@ static void handle(App *a, In *in)
     }
     if (in->lTap || in->rTap) {
         a->sndTarget = -1;
+        a->brDropPl = 0;
         act_set_screen(a, (Screen)((a->scr + (in->lTap ? SC_COUNT - 1 : 1)) % SC_COUNT));
         return;
     }
@@ -494,6 +502,7 @@ int main(int argc, char **argv)
     a->prLen = 2 * DSFL_TICKS_PER_STEP;
     a->prVel = 100;
     a->sndTarget = -1;
+    a->plAudioCh = -1;
     a->mxRow = -2;
     splash(a, "Starting...");
     plat_migrate_old_root();
