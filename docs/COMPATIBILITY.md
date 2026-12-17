@@ -9,7 +9,8 @@
 | PSP Go (N1000) | Should work | Install to internal storage or the Memory Stick Micro. Not tested yet. |
 | PSP-1000 (Fat) | Works | Reported working smoothly by a user. It has 32 MB of memory instead of 64, so very big projects or sample sets may run out sooner. |
 | PSP Street (E1000) | Should work | Same memory as the 3000. Not tested yet. |
-| PS Vita / PS TV | Not tested | Might run through Adrenaline. If you try it, tell us in an issue. |
+| PS Vita 2000 (Slim) | Works | Runs through Adrenaline (PSP mode on a modded Vita), reported working great by a user. |
+| PS Vita 1000 (OLED) / PS TV | Should work | Same Adrenaline setup as the 2000. Not tested yet. |
 
 "Not tested yet" means nobody has run it on that model yet. If you have one, please try it and open
 an issue with how it went, even if it works.
