@@ -542,8 +542,11 @@ static void do_export(App *a, int song, int mp3, int bitrate)
     s_expDimmed = 0;
     char msg[72];
     const char *bn = strrchr(path, '/');
-    if (ok) storage_changed(), snprintf(msg, sizeof(msg), "Exported exports/%s", bn ? bn + 1 : path);
-    else snprintf(msg, sizeof(msg), "Export failed: %s", err);
+    if (ok) {
+        storage_changed();
+        snprintf(a->lastExport, sizeof(a->lastExport), "%s", bn ? bn + 1 : path);
+        snprintf(msg, sizeof(msg), "Exported exports/%s", a->lastExport);
+    } else snprintf(msg, sizeof(msg), "Export failed: %s", err);
     app_status(a, msg);
 }
 

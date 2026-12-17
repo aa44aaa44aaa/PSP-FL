@@ -286,9 +286,25 @@ shot 40b_export_mp3
 tap start
 wait 10
 shot 40_exported
+# Wi-Fi share
+tap select
+wait 2
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap x
+wait 15
+shot 40c_wifi_share
+tap o
+wait 3
 # Gross Beat
 tap select
 wait 2
+tap down
 tap down
 tap down
 tap down

@@ -10,9 +10,9 @@
 
 static int clampi(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
 
-enum { M_NEW, M_OPEN, M_SAVE, M_SAVEAS, M_SEP1, M_EXPORT, M_MIDI, M_USB, M_SEP2, M_BPM, M_SWING, M_METRO, M_GB, M_SEP3, M_SETTINGS, M_THEME, M_HELP, M_QUIT, M_N };
+enum { M_NEW, M_OPEN, M_SAVE, M_SAVEAS, M_SEP1, M_EXPORT, M_MIDI, M_USB, M_WIFI, M_SEP2, M_BPM, M_SWING, M_METRO, M_GB, M_SEP3, M_SETTINGS, M_THEME, M_HELP, M_QUIT, M_N };
 static const char *k_menu[M_N] = { "New song", "Open song...", "Save", "Save as...", "", "Export audio...",
-    "Import MIDI...", "USB: add sounds...", "", "Tempo", "Swing", "Metronome", "Gross Beat...", "", "Settings...", "Theme...", "How to use PSP-FL", "Quit" };
+    "Import MIDI...", "USB: add sounds...", "Wi-Fi: share beats...", "", "Tempo", "Swing", "Metronome", "Gross Beat...", "", "Settings...", "Theme...", "How to use PSP-FL", "Quit" };
 #define MN_X 2
 #define MN_Y (TB_H - 1)
 #define MN_W 190
@@ -83,6 +83,7 @@ void menu_input(App *a, In *in)
     case M_SETTINGS: settings_open(a); break;
     case M_THEME: theme_open(a); break;
     case M_USB: usb_open(a); break;
+    case M_WIFI: wifi_open(a); break;
     case M_HELP: a->overlay = OV_HELP; a->ovSel = 0; break;
     case M_QUIT:
         if (a->dirty) act_save(a, 0);
@@ -332,7 +333,7 @@ static const HelpPage k_help[] = {
           { "\x0E", "On / off with the slot you're on" }, { "\x1B", "Edit the curve" }, { "\x06  \x0E", "Move a point,  add one" },
           { "\x13+\x0E", "Delete a point" }, { "\x12+\x06", "Bend the curve" }, { "\x12+\x10", "Playlist: just this bar" } } },
     { "Settings + files", "Saving, exporting and the app itself.",
-        { { "\x1C", "Save, Save as, Open, New, export WAV / MP3" }, { "\x1C", "USB: add sounds from a PC (no quitting)" },
+        { { "\x1C", "Save, Save as, Open, New, export WAV / MP3" }, { "\x1C", "USB: add sounds  /  Wi-Fi: share beats" },
           { "\x1C", "Settings: buffer, CPU, knobs, stick" }, { "\x1C", "Theme: Classic, Dark, Candy, Game Boy, yours" },
           { "", "Hold L + R at start: default settings" },
           { "", "Songs: PSP/GAME/PSPFL/projects" }, { "", "Exports: PSP/GAME/PSPFL/exports" },

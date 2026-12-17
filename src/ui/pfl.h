@@ -19,7 +19,7 @@ typedef struct {
     int L, R;
 } In;
 
-enum { OV_NONE = 0, OV_CHAN, OV_MENU, OV_FILES, OV_KB, OV_SYRUM, OV_HELP, OV_CHORD, OV_GB, OV_SETTINGS, OV_THEME, OV_PATMENU, OV_COLOUR, OV_USB, OV_AUTOTGT, OV_AUTO, OV_EXPORT };
+enum { OV_NONE = 0, OV_CHAN, OV_MENU, OV_FILES, OV_KB, OV_SYRUM, OV_HELP, OV_CHORD, OV_GB, OV_SETTINGS, OV_THEME, OV_PATMENU, OV_COLOUR, OV_USB, OV_AUTOTGT, OV_AUTO, OV_EXPORT, OV_WIFI };
 enum { COL_CHANNEL = 0, COL_PATTERN, COL_TRACK };
 
 #define TB_H 22
@@ -58,6 +58,7 @@ typedef struct {
     char status[72];
     int statusT;
     char projFile[64];
+    char lastExport[48];
     int dirty;
     unsigned edits;
     uint32_t frame;
@@ -214,6 +215,10 @@ void usb_input(App *a, In *in);
 void export_open(App *a);
 void export_draw(App *a, Surf *s);
 void export_input(App *a, In *in);
+void wifi_open(App *a);
+void wifi_tick(App *a);
+void wifi_draw(App *a, Surf *s);
+void wifi_input(App *a, In *in);
 void browser_usb_begin(void);
 int browser_usb_end(void);
 void patmenu_open(App *a);
