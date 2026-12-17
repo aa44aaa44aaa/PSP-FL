@@ -202,6 +202,11 @@ shot 27_mixer_fader
 tap select
 wait 3
 shot 28_menu
+tap right
+wait 2
+shot 28a_new_submenu
+tap left
+wait 2
 tap up
 wait 2
 tap up

@@ -388,10 +388,7 @@ static void handle(App *a, In *in)
     if (in->down & BT_SQU) act_play_toggle(a);
     if (in->down & BT_SELECT) {
         if (a->overlay == OV_MENU) a->overlay = OV_NONE;
-        else {
-            a->overlay = OV_MENU;
-            a->ovSel = 0;
-        }
+        else menu_open(a);
         return;
     }
     if ((in->down & BT_START) && !a->overlay) {

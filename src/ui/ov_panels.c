@@ -18,6 +18,20 @@ static const char *k_menu[M_N] = { "New song", "Open song...", "Save", "Save as.
 #define MN_W 190
 #define MN_RH 13
 #define MN_SEP 6
+#define SM_X (MN_X + MN_W + 4)
+#define SM_Y MN_Y
+#define SM_W 138
+#define SM_N 2
+static const char *const k_newSub[SM_N] = { "Blank (default kit)", "Demo beat template" };
+static int s_newSubOpen, s_newSubSel;
+
+void menu_open(App *a)
+{
+    a->overlay = OV_MENU;
+    a->ovSel = 0;
+    s_newSubOpen = 0;
+    s_newSubSel = 0;
+}
 
 static int item_y(int i)
 {
@@ -44,6 +58,11 @@ void menu_draw(App *a, Surf *s)
         int cur = i == a->ovSel;
         if (cur) gfx_fill(s, MN_X + 2, y, MN_W - 4, MN_RH, HEXC(0x55626A));
         ui_text_box(s, F_SMALL, MN_X + 10, y, 112, MN_RH, k_menu[i], cur ? HEXC(0xFFC27A) : C_TEXT, AL_L);
+        if (i == M_NEW) {
+            gfx_tri(s, MN_X + MN_W - 12, y + 3, 4, 7, 0, cur ? HEXC(0xFFC27A) : HEXC(0xAEB9C0));
+            audit_inside(MN_X + MN_W - 12, y + 3, 4, 7, MN_X + MN_W - 16, y, 14, MN_RH, 1, "new song arrow");
+            continue;
+        }
         char v[24] = "";
         if (i == M_BPM) snprintf(v, sizeof(v), "\x1A %d \x1B", a->proj.bpm);
         if (i == M_SWING) snprintf(v, sizeof(v), "\x1A %d%% \x1B", a->proj.swing);
@@ -52,13 +71,43 @@ void menu_draw(App *a, Surf *s)
         if (i == M_SAVE && a->dirty) snprintf(v, sizeof(v), "unsaved");
         ui_text_box(s, F_SMALL, MN_X + 124, y, MN_W - 132, MN_RH, v, i == M_SAVE ? C_ACCENT : C_TEXT, AL_R);
     }
+    if (s_newSubOpen && a->ovSel == M_NEW) {
+        int sh = 4 + SM_N * MN_RH + 3;
+        audit_overlay(SM_X, SM_Y, SM_W + 4, sh + 4);
+        ui_shadow(s, SM_X, SM_Y, SM_W, sh, 8);
+        gfx_fill(s, SM_X, SM_Y, SM_W, sh, HEXC(0x343D43));
+        gfx_rect(s, SM_X, SM_Y, SM_W, sh, HEXC(0x1A1F22));
+        audit_border(SM_X, SM_Y, SM_W, sh, 0, "new song submenu");
+        for (int k = 0; k < SM_N; k++) {
+            int y = SM_Y + 4 + k * MN_RH, cur = k == s_newSubSel;
+            if (cur) gfx_fill(s, SM_X + 2, y, SM_W - 4, MN_RH, HEXC(0x55626A));
+            ui_text_box(s, F_SMALL, SM_X + 10, y, SM_W - 20, MN_RH, k_newSub[k], cur ? HEXC(0xFFC27A) : C_TEXT, AL_L);
+        }
+    }
 }
 
 void menu_input(App *a, In *in)
 {
+    if (s_newSubOpen) {
+        if (in->rep & BT_UP) s_newSubSel = (s_newSubSel + SM_N - 1) % SM_N;
+        if (in->rep & BT_DOWN) s_newSubSel = (s_newSubSel + 1) % SM_N;
+        if (in->down & (BT_LEFT | BT_CIR)) { s_newSubOpen = 0; return; }
+        if (in->down & BT_CRO) {
+            int demo = s_newSubSel == 1;
+            s_newSubOpen = 0;
+            a->overlay = OV_NONE;
+            act_new_project_template(a, demo);
+        }
+        return;
+    }
     if (in->rep & BT_UP) do a->ovSel = (a->ovSel + M_N - 1) % M_N; while (is_sep(a->ovSel));
     if (in->rep & BT_DOWN) do a->ovSel = (a->ovSel + 1) % M_N; while (is_sep(a->ovSel));
-    if (in->down & BT_CIR) a->overlay = OV_NONE;
+    if (in->down & BT_CIR) { s_newSubOpen = 0; a->overlay = OV_NONE; return; }
+    if ((in->down & BT_RIGHT) && a->ovSel == M_NEW) {
+        s_newSubOpen = 1;
+        s_newSubSel = 0;
+        return;
+    }
     int d = (in->rep & BT_RIGHT) ? 1 : (in->rep & BT_LEFT) ? -1 : 0;
     if (in->L || in->R) d *= 10;
     if (d && a->ovSel == M_BPM) a->proj.bpm = (uint16_t)engine_clamp_bpm(a->proj.bpm + d);

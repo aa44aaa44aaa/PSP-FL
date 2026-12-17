@@ -79,7 +79,7 @@ void engine_rebuild_cache(Project *p)
     }
 }
 
-void engine_default_project(Project *p)
+void engine_empty_project(Project *p)
 {
     memset(p, 0, sizeof(*p));
     p->bpm = 140;
@@ -104,6 +104,12 @@ void engine_default_project(Project *p)
     p->mix[1].send = 12;
     p->mix[3].rev = 30;
     p->mix[4].rev = 40;
+    engine_rebuild_cache(p);
+}
+
+void engine_default_project(Project *p)
+{
+    engine_empty_project(p);
 
     Pattern *b = &p->pat[0];
     memset(b->name, 0, sizeof(b->name));

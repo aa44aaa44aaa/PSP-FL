@@ -187,6 +187,7 @@ typedef struct {
     void (*beat)(void *user, int accent);
 } SeqOut;
 
+void engine_empty_project(Project *p);
 void engine_default_project(Project *p);
 void engine_init_pattern(Pattern *pt, int index);
 void engine_init_channel(Channel *c, int index);

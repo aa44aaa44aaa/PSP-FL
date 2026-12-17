@@ -415,15 +415,18 @@ void act_project_changed(App *a, const char *msg)
     } else app_status(a, msg);
 }
 
-void act_new_project(App *a)
+void act_new_project_template(App *a, int withDemo)
 {
     static Project p;
-    engine_default_project(&p);
+    if (withDemo) engine_default_project(&p);
+    else engine_empty_project(&p);
     audio_stop();
     audio_replace_project(&p);
     a->projFile[0] = 0;
-    act_project_changed(a, "New project");
+    act_project_changed(a, withDemo ? "New song (demo beat)" : "New blank song");
 }
+
+void act_new_project(App *a) { act_new_project_template(a, 0); }
 
 static void safe_base(const char *src, char *out, int n)
 {
