@@ -1,0 +1,4 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 009 Celesta)
+z1.wav 91 0 71 6518 7007
+z2.wav 91 72 96 6518 7007
+z3.wav 119 97 127 256 512

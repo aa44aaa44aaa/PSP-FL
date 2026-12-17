@@ -1,0 +1,12 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 100 Atmosphere FX)
+z1.wav 67 0 37 9 5632
+z2.wav 67 38 43 9 5632
+z3.wav 67 44 50 9 5632
+z4.wav 67 51 61 9 5632
+z5.wav 78 62 73 9 4661
+z6.wav 93 74 83 11 4681
+z7.wav 93 84 92 11 4681
+z8.wav 112 93 99 50 2709
+z9.wav 112 100 108 50 2709
+z10.wav 107 109 109 214 470
+z11.wav 112 110 127 50 2709

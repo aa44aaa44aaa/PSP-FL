@@ -1,0 +1,5 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 013 Marimba)
+z1.wav 58 0 54 4181 4455
+z2.wav 72 55 75 3515 3820
+z3.wav 72 76 89 3515 3820
+z4.wav 109 90 127 505 761

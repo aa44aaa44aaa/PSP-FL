@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 023 Harmonica)
+z1.wav 65 0 59 1057 1372
+z2.wav 74 60 64 971 1230
+z3.wav 80 65 70 913 1183
+z4.wav 83 71 73 656 932
+z5.wav 86 74 83 907 1173
+z6.wav 86 84 90 907 1173
+z7.wav 109 91 127 0 0

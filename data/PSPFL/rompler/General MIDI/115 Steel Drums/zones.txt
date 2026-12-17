@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 115 Steel Drums)
+z1.wav 77 0 61 5094 5457
+z2.wav 77 62 73 5094 5457
+z3.wav 77 74 83 5094 5457
+z4.wav 77 84 90 5094 5457
+z5.wav 101 91 99 1335 1653
+z6.wav 101 100 108 1335 1653
+z7.wav 101 109 127 1335 1653

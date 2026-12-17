@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 112 Shanai)
+z1.wav 70 0 60 423 695
+z2.wav 75 61 64 490 796
+z3.wav 79 65 69 464 751
+z4.wav 83 70 73 585 841
+z5.wav 87 74 79 641 901
+z6.wav 87 80 86 641 901
+z7.wav 107 87 127 229 485

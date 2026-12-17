@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 081 Square Lead)
+z1.wav 48 0 42 82 572
+z2.wav 48 43 54 82 572
+z3.wav 60 55 66 82 448
+z4.wav 72 67 78 82 387
+z5.wav 84 79 90 83 362
+z6.wav 104 91 102 87 347
+z7.wav 109 103 127 102 358

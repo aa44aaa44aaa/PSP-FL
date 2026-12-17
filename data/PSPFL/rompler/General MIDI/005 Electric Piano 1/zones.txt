@@ -1,0 +1,11 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 005 Electric Piano 1)
+z1.wav 47 0 41 1353 1612
+z2.wav 61 42 51 926 1271
+z3.wav 70 52 56 877 1153
+z4.wav 70 57 61 877 1153
+z5.wav 76 62 65 879 1167
+z6.wav 76 66 70 879 1167
+z7.wav 82 71 78 930 1202
+z8.wav 82 79 91 930 1202
+z9.wav 106 92 108 280 541
+z10.wav 109 109 127 168 424

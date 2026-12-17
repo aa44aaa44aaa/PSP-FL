@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 057 Trumpet)
+z1.wav 60 0 56 13667 17764
+z2.wav 63 57 63 21758 26130
+z3.wav 67 64 67 16148 20334
+z4.wav 70 68 71 14098 18002
+z5.wav 73 72 75 16332 20663
+z6.wav 75 76 81 25046 29742
+z7.wav 79 82 127 9915 11827

@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 113 Tinkle Bell)
+z1.wav 107 0 49 2588 3089
+z2.wav 107 50 61 2588 3089
+z3.wav 107 62 73 2588 3089
+z4.wav 107 74 85 2588 3089
+z5.wav 107 86 97 2588 3089
+z6.wav 107 98 108 2588 3089
+z7.wav 107 109 127 2588 3089

@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 104 Sci-fi FX)
+z1.wav 55 0 47 2513 2839
+z2.wav 64 48 53 2318 2609
+z3.wav 64 54 59 2318 2609
+z4.wav 72 60 63 2328 2633
+z5.wav 77 64 68 1987 2263
+z6.wav 82 69 78 2083 2355
+z7.wav 82 79 95 2083 2355
+z8.wav 109 96 110 165 421
+z9.wav 112 111 127 50 2709

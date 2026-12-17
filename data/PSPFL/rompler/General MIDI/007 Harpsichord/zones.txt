@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 007 Harpsichord)
+z1.wav 52 0 41 1460 1848
+z2.wav 52 42 47 1460 1848
+z3.wav 64 48 55 919 1210
+z4.wav 71 56 67 1247 1507
+z5.wav 80 68 80 1081 1347
+z6.wav 93 81 93 1178 1448
+z7.wav 109 94 127 546 802

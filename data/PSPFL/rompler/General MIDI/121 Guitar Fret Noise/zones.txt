@@ -1,0 +1,2 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 121 Guitar Fret Noise)
+z1.wav 78 0 127 0 0

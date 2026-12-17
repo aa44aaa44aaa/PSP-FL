@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 041 Violin)
+z1.wav 70 0 60 932 1208
+z2.wav 74 61 66 1134 1404
+z3.wav 79 67 70 1118 1405
+z4.wav 84 71 75 1002 1281
+z5.wav 89 76 80 1007 1283
+z6.wav 95 81 85 938 1194
+z7.wav 98 86 88 1099 1365
+z8.wav 98 89 96 1099 1365
+z9.wav 109 97 127 691 947

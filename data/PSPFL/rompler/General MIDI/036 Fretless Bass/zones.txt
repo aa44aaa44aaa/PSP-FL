@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 036 Fretless Bass)
+z1.wav 50 0 38 2669 3105
+z2.wav 56 39 50 4050 4358
+z3.wav 56 51 63 4050 4358
+z4.wav 88 64 75 625 913
+z5.wav 88 76 82 625 913
+z6.wav 107 83 127 151 407

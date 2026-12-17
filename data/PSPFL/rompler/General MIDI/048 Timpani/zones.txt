@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 048 Timpani)
+z1.wav 68 0 45 4616 5548
+z2.wav 68 46 56 4616 5548
+z3.wav 68 57 74 4616 5548
+z4.wav 68 75 108 4616 5548
+z5.wav 68 109 127 4616 5548

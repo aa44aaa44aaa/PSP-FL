@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 058 Trombone)
+z1.wav 64 0 54 754 1045
+z2.wav 68 55 59 1854 2162
+z3.wav 73 60 64 1800 2090
+z4.wav 78 65 69 1688 1946
+z5.wav 83 70 89 1881 2137
+z6.wav 83 90 95 1881 2137
+z7.wav 107 96 127 0 0

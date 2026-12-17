@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 107 Shamisen)
+z1.wav 65 0 55 2107 2380
+z2.wav 70 56 59 1784 2056
+z3.wav 75 60 67 1541 1847
+z4.wav 81 68 79 1675 1963
+z5.wav 81 80 91 1675 1963
+z6.wav 101 92 100 374 638
+z7.wav 109 101 127 175 431

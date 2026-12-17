@@ -1,0 +1,13 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 070 English Horn)
+z1.wav 63 0 54 1445 1754
+z2.wav 68 55 57 1572 1880
+z3.wav 70 58 59 1180 1456
+z4.wav 72 60 61 1049 1354
+z5.wav 74 62 64 1124 1394
+z6.wav 78 65 68 1051 1309
+z7.wav 80 69 71 1049 1315
+z8.wav 84 72 75 941 1220
+z9.wav 88 76 81 1064 1328
+z10.wav 88 82 88 1064 1328
+z11.wav 88 89 96 1064 1328
+z12.wav 109 97 127 371 627

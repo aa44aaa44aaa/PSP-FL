@@ -1,0 +1,14 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 030 Overdrive Guitar)
+z1.wav 52 0 35 2475 2863
+z2.wav 52 36 44 2475 2863
+z3.wav 61 45 49 1652 1997
+z4.wav 65 50 54 1482 1755
+z5.wav 70 55 58 1408 1684
+z6.wav 74 59 63 1482 1752
+z7.wav 78 64 68 1186 1444
+z8.wav 83 69 74 1251 1507
+z9.wav 88 75 85 563 827
+z10.wav 88 86 93 563 827
+z11.wav 109 94 96 216 472
+z12.wav 109 97 108 216 472
+z13.wav 109 109 127 216 472

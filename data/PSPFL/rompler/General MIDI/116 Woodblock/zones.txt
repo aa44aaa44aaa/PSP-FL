@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 116 Woodblock)
+z1.wav 104 0 72 0 0
+z2.wav 104 73 84 0 0
+z3.wav 104 85 97 0 0
+z4.wav 104 98 108 0 0
+z5.wav 104 109 127 0 0

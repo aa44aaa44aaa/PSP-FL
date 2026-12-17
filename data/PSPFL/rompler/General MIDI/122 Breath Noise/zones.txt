@@ -1,0 +1,4 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 122 Breath Noise)
+z1.wav 81 0 65 0 0
+z2.wav 80 66 108 0 0
+z3.wav 109 109 127 0 0

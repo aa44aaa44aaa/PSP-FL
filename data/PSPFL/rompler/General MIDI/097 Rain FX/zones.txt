@@ -1,0 +1,2 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 097 Rain FX)
+z1.wav 60 0 127 4765 31072

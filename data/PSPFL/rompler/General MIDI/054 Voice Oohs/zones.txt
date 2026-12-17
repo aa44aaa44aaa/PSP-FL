@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 054 Voice Oohs)
+z1.wav 69 0 61 1288 3133
+z2.wav 73 62 64 1540 3619
+z3.wav 77 65 68 1250 3332
+z4.wav 80 69 73 1448 3274
+z5.wav 83 74 84 1198 3476
+z6.wav 83 85 96 1198 3476
+z7.wav 104 97 113 358 1032
+z8.wav 122 114 127 31 496

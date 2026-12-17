@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 120 Reverse Cymbal)
+z1.wav 72 0 35 6742 13177
+z2.wav 72 36 48 6742 13177
+z3.wav 72 49 60 6742 13177
+z4.wav 72 61 72 6742 13177
+z5.wav 72 73 84 6742 13177
+z6.wav 71 85 96 6742 13177
+z7.wav 72 97 108 6742 13177
+z8.wav 72 109 127 6742 13177

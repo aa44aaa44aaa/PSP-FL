@@ -1,0 +1,12 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 035 Pick Bass)
+z1.wav 46 0 36 1695 1969
+z2.wav 46 37 44 1695 1969
+z3.wav 46 45 51 1695 1969
+z4.wav 46 52 59 1695 1969
+z5.wav 46 60 67 1695 1969
+z6.wav 82 68 77 646 918
+z7.wav 82 78 84 646 918
+z8.wav 107 85 100 134 390
+z9.wav 107 101 104 134 390
+z10.wav 107 105 108 134 390
+z11.wav 107 109 127 134 390

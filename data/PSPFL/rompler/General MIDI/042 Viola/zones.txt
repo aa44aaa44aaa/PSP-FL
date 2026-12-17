@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 042 Viola)
+z1.wav 70 0 58 918 1190
+z2.wav 74 59 65 1134 1404
+z3.wav 79 66 68 1118 1405
+z4.wav 84 69 73 1002 1281
+z5.wav 89 74 79 1007 1283
+z6.wav 95 80 92 938 1194
+z7.wav 98 93 96 1099 1365
+z8.wav 109 97 127 691 947

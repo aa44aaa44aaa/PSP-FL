@@ -1,0 +1,12 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 025 Nylon Guitar)
+z1.wav 61 0 43 1663 2008
+z2.wav 61 44 53 1663 2008
+z3.wav 65 54 56 1549 1825
+z4.wav 70 57 62 1615 1891
+z5.wav 74 63 65 1565 1835
+z6.wav 78 66 69 1617 1875
+z7.wav 82 70 71 1603 1875
+z8.wav 82 72 74 1603 1875
+z9.wav 86 75 84 1561 1831
+z10.wav 86 85 97 1561 1831
+z11.wav 107 98 127 214 470

@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 106 Banjo)
+z1.wav 69 0 55 3078 3370
+z2.wav 69 56 63 3078 3370
+z3.wav 75 64 69 2395 2701
+z4.wav 75 70 76 2395 2701
+z5.wav 75 77 82 2395 2701
+z6.wav 75 83 87 2395 2701
+z7.wav 101 88 100 374 638
+z8.wav 109 101 127 175 431

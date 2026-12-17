@@ -1,0 +1,5 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 076 Pan Flute)
+z1.wav 77 0 58 1816 5222
+z2.wav 77 59 76 1816 5222
+z3.wav 88 77 97 996 3230
+z4.wav 109 98 127 0 0

@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 117 Taiko Drum)
+z1.wav 95 0 60 3820 4661
+z2.wav 95 61 71 3820 4661
+z3.wav 95 72 77 3820 4661
+z4.wav 95 78 82 3820 4661
+z5.wav 95 83 86 3820 4661
+z6.wav 95 87 91 3820 4661
+z7.wav 95 92 108 3820 4661
+z8.wav 95 109 127 3820 4661

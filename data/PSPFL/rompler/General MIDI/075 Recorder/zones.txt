@@ -1,0 +1,5 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 075 Recorder)
+z1.wav 80 0 96 1594 1860
+z2.wav 107 97 107 360 616
+z3.wav 106 108 108 1037 1298
+z4.wav 107 109 127 360 616

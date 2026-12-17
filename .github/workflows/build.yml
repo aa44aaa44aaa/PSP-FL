@@ -1,0 +1,39 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  psp:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: apk add --no-cache zip bash || true
+      - run: make
+      - run: bash tools/package.sh "${GITHUB_REF_NAME//\//-}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PSP-FL
+          path: builds/released/*.zip
+      - if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: builds/released/*.zip
+          body_path: CHANGELOG.md
+
+  simulator:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pillow
+      - run: make -f Makefile.host
+      - run: |
+          for s in tour settings snap; do bash tools/run_sim.sh tools/s_$s.txt shots_$s | tee out.txt; grep -q "overlaps: 0 | cut / off-screen text: 0" out.txt; done
+      - run: gcc -O1 -std=gnu11 -Isrc/core -Isrc/syrum -Isrc/plat -Isrc/ui tests/gb_test.c src/core/gb.c src/core/mixer.c src/core/engine.c -lm -o gb_test && ./gb_test
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: shots_*

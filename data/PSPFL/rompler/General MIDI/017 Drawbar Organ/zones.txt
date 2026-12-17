@@ -1,0 +1,5 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 017 Drawbar Organ)
+z1.wav 68 0 72 292 600
+z2.wav 68 73 91 292 600
+z3.wav 90 92 104 77 335
+z4.wav 97 105 127 74 335

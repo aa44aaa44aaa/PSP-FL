@@ -1,0 +1,11 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 026 Steel Guitar)
+z1.wav 56 0 47 4505 4813
+z2.wav 60 48 52 1502 1868
+z3.wav 66 53 58 1494 1752
+z4.wav 70 59 61 1400 1676
+z5.wav 75 62 66 1061 1367
+z6.wav 80 67 79 894 1160
+z7.wav 80 80 89 894 1160
+z8.wav 107 90 96 214 470
+z9.wav 107 97 108 214 470
+z10.wav 107 109 127 214 470

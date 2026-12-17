@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 084 Chiff Lead)
+z1.wav 77 0 42 1816 5222
+z2.wav 77 43 53 1816 5222
+z3.wav 77 54 61 1816 5222
+z4.wav 77 62 68 1816 5222
+z5.wav 77 69 76 1816 5222
+z6.wav 88 77 84 996 3230
+z7.wav 88 85 93 996 3230
+z8.wav 109 94 127 0 0

@@ -1,0 +1,2 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 114 Agogo)
+z1.wav 84 0 127 3393 3879

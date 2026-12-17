@@ -1,0 +1,14 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 022 Accordion)
+z1.wav 66 0 44 987 1287
+z2.wav 66 45 56 987 1287
+z3.wav 70 57 61 871 1159
+z4.wav 78 62 68 792 1062
+z5.wav 82 69 72 805 1069
+z6.wav 85 73 76 601 861
+z7.wav 89 77 80 548 804
+z8.wav 93 81 84 502 762
+z9.wav 93 85 93 489 749
+z10.wav 93 94 96 489 749
+z11.wav 109 97 98 0 0
+z12.wav 109 99 108 0 0
+z13.wav 109 109 127 0 0

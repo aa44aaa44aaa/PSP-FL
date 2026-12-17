@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 020 Church Organ)
+z1.wav 97 0 56 74 335
+z2.wav 97 57 68 74 335
+z3.wav 97 69 80 74 335
+z4.wav 97 81 91 74 335
+z5.wav 118 92 105 55 316
+z6.wav 118 106 108 55 316
+z7.wav 109 109 113 661 927
+z8.wav 118 114 127 55 316

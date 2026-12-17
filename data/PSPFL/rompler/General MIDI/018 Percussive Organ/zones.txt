@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 018 Percussive Organ)
+z1.wav 78 0 23 997 1255
+z2.wav 78 24 80 997 1255
+z3.wav 90 81 87 1384 1642
+z4.wav 90 88 99 1384 1642
+z5.wav 90 100 108 1384 1642
+z6.wav 90 109 127 1384 1642

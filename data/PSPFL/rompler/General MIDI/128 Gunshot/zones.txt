@@ -1,0 +1,2 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 128 Gunshot)
+z1.wav 106 0 127 0 0

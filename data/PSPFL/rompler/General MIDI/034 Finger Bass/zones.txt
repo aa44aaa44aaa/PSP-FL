@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 034 Finger Bass)
+z1.wav 48 0 34 988 1478
+z2.wav 48 35 52 988 1478
+z3.wav 48 53 65 988 1478
+z4.wav 82 66 87 377 649
+z5.wav 109 88 127 129 385

@@ -1,0 +1,14 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 027 Jazz Guitar)
+z1.wav 61 0 48 848 1193
+z2.wav 61 49 49 848 1193
+z3.wav 65 50 52 911 1187
+z4.wav 65 53 53 911 1187
+z5.wav 70 54 58 986 1262
+z6.wav 70 59 60 986 1262
+z7.wav 75 61 65 1018 1324
+z8.wav 78 66 68 1018 1276
+z9.wav 83 69 71 994 1250
+z10.wav 83 72 73 994 1250
+z11.wav 88 74 85 977 1241
+z12.wav 88 86 99 977 1241
+z13.wav 109 100 127 352 608

@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 073 Piccolo)
+z1.wav 90 0 88 1320 1584
+z2.wav 94 89 92 1329 1601
+z3.wav 98 93 96 1484 1750
+z4.wav 102 97 99 1270 1534
+z5.wav 106 100 104 1037 1298
+z6.wav 106 105 108 1037 1298
+z7.wav 106 109 127 1037 1298

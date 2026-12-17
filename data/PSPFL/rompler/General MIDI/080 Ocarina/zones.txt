@@ -1,0 +1,4 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 080 Ocarina)
+z1.wav 88 0 78 1066 2060
+z2.wav 88 79 101 1065 2058
+z3.wav 109 102 127 316 572

@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 059 Tuba)
+z1.wav 50 0 33 1703 2139
+z2.wav 52 34 40 1797 2185
+z3.wav 56 41 44 1565 1873
+z4.wav 60 45 51 2076 2442
+z5.wav 60 52 59 2076 2442
+z6.wav 60 60 66 2076 2442
+z7.wav 85 67 84 610 871
+z8.wav 85 85 97 610 871
+z9.wav 107 98 127 0 0

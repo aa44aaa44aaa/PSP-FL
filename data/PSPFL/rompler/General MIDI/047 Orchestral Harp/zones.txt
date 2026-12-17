@@ -1,0 +1,5 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 047 Orchestral Harp)
+z1.wav 68 0 48 673 981
+z2.wav 77 49 51 433 709
+z3.wav 87 52 93 701 961
+z4.wav 109 94 127 324 580

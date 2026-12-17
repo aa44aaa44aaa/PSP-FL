@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 094 Metallic Pad)
+z1.wav 70 0 61 1400 1676
+z2.wav 75 62 66 1061 1367
+z3.wav 80 67 75 894 1160
+z4.wav 80 76 83 894 1160
+z5.wav 80 84 87 894 1160
+z6.wav 107 88 96 214 470
+z7.wav 107 97 108 214 470
+z8.wav 107 109 109 214 470
+z9.wav 112 110 127 50 2709

@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 099 Crystal FX)
+z1.wav 91 0 84 6518 7007
+z2.wav 91 85 92 6518 7007
+z3.wav 91 93 96 6518 7007
+z4.wav 119 97 108 256 512
+z5.wav 102 109 110 92 3561
+z6.wav 119 111 127 256 512

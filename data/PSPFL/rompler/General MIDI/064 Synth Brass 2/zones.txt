@@ -1,0 +1,11 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 064 Synth Brass 2)
+z1.wav 66 0 43 3168 13549
+z2.wav 66 44 52 3168 13549
+z3.wav 66 53 60 3168 13549
+z4.wav 66 61 68 3168 13549
+z5.wav 84 69 77 2752 13705
+z6.wav 84 78 86 2752 13705
+z7.wav 84 87 93 2752 13705
+z8.wav 107 94 100 0 0
+z9.wav 107 101 108 0 0
+z10.wav 107 109 127 0 0

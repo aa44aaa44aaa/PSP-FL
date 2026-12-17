@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 067 Tenor Sax)
+z1.wav 60 0 49 1482 1848
+z2.wav 64 50 53 1568 1859
+z3.wav 67 54 59 1087 1411
+z4.wav 74 60 64 821 1091
+z5.wav 77 65 69 987 1263
+z6.wav 87 70 82 1165 1425
+z7.wav 84 83 127 1295 1574

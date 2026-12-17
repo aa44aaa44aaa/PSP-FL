@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 072 Clarinet)
+z1.wav 64 0 47 1192 1483
+z2.wav 64 48 58 1192 1483
+z3.wav 73 59 63 1262 1552
+z4.wav 80 64 68 820 1086
+z5.wav 82 69 72 909 1181
+z6.wav 85 73 75 957 1218
+z7.wav 88 76 79 874 1138
+z8.wav 89 80 96 1464 1740
+z9.wav 109 97 127 513 769

@@ -1,0 +1,130 @@
+# DS-FL bank: General MIDI (TimGM6mb)
+# folder|group|attack|decay|sustain|release|tone
+001 Grand Piano|Piano|0|127|0|100|127
+002 Bright Piano|Piano|0|127|0|100|127
+003 Electric Grand|Piano|10|127|0|99|127
+004 Honky-tonk Piano|Piano|0|127|0|100|127
+005 Electric Piano 1|Piano|0|127|0|82|127
+006 Electric Piano 2|Piano|0|126|0|88|127
+007 Harpsichord|Piano|0|124|0|80|127
+008 Clavinet|Piano|0|124|0|45|127
+009 Celesta|Mallet|0|119|0|114|127
+010 Glockenspiel|Mallet|0|127|0|127|127
+011 Music Box|Mallet|20|127|59|126|127
+012 Vibraphone|Mallet|0|126|0|106|127
+013 Marimba|Mallet|0|109|0|108|127
+014 Xylophone|Mallet|0|99|0|109|127
+015 Tubular Bells|Mallet|0|127|0|127|127
+016 Dulcimer|Mallet|0|94|0|108|127
+017 Drawbar Organ|Organ|0|94|119|79|127
+018 Percussive Organ|Organ|0|76|127|76|127
+019 Rock Organ|Organ|0|90|124|70|127
+020 Church Organ|Organ|53|96|109|95|127
+021 Reed Organ|Organ|50|96|16|81|127
+022 Accordion|Organ|0|102|96|78|127
+023 Harmonica|Organ|0|126|127|74|127
+024 Tango Accordion|Organ|41|107|77|72|127
+025 Nylon Guitar|Guitar|0|126|0|93|127
+026 Steel Guitar|Guitar|0|124|0|82|127
+027 Jazz Guitar|Guitar|0|124|0|83|127
+028 Clean Guitar|Guitar|0|124|0|89|127
+029 Muted Guitar|Guitar|0|124|0|79|127
+030 Overdrive Guitar|Guitar|0|127|127|79|127
+031 Distortion Guitar|Guitar|0|127|127|76|127
+032 Guitar Harmonics|Guitar|0|127|0|79|127
+033 Acoustic Bass|Bass|0|124|3|81|127
+034 Finger Bass|Bass|0|126|3|73|127
+035 Pick Bass|Bass|0|126|4|69|127
+036 Fretless Bass|Bass|0|127|0|75|127
+037 Slap Bass 1|Bass|0|127|3|60|127
+038 Slap Bass 2|Bass|0|121|3|72|127
+039 Synth Bass 1|Bass|0|108|3|75|127
+040 Synth Bass 2|Bass|0|116|2|78|127
+041 Violin|Strings|45|127|109|81|127
+042 Viola|Strings|49|127|124|85|127
+043 Cello|Strings|30|127|124|90|127
+044 Contrabass|Strings|30|127|109|92|127
+045 Tremolo Strings|Strings|60|102|50|99|127
+046 Pizzicato Strings|Strings|0|112|0|115|127
+047 Orchestral Harp|Strings|16|122|0|114|127
+048 Timpani|Strings|0|116|0|113|127
+049 String Ensemble 1|Ensembl|60|102|50|99|127
+050 String Ensemble 2|Ensembl|69|20|127|116|127
+051 Synth Strings 1|Ensembl|51|92|127|120|127
+052 Synth Strings 2|Ensembl|77|127|124|115|127
+053 Choir Aahs|Ensembl|49|127|124|101|127
+054 Voice Oohs|Ensembl|0|127|109|97|127
+055 Synth Voice|Ensembl|56|119|109|109|127
+056 Orchestra Hit|Ensembl|0|127|127|112|127
+057 Trumpet|Brass|16|127|109|91|127
+058 Trombone|Brass|0|20|127|82|127
+059 Tuba|Brass|0|119|97|82|127
+060 Muted Trumpet|Brass|0|121|109|77|127
+061 French Horn|Brass|26|20|127|104|127
+062 Brass Section|Brass|0|91|109|80|127
+063 Synth Brass 1|Brass|30|100|86|89|127
+064 Synth Brass 2|Brass|26|100|127|91|127
+065 Soprano Sax|Reed|33|20|96|81|127
+066 Alto Sax|Reed|0|124|101|81|127
+067 Tenor Sax|Reed|0|123|97|88|127
+068 Baritone Sax|Reed|50|113|100|81|127
+069 Oboe|Reed|16|127|17|92|127
+070 English Horn|Reed|26|108|109|85|127
+071 Bassoon|Reed|0|106|109|78|127
+072 Clarinet|Reed|0|107|97|85|127
+073 Piccolo|Pipe|0|127|109|84|127
+074 Flute|Pipe|20|127|72|93|127
+075 Recorder|Pipe|33|105|97|71|127
+076 Pan Flute|Pipe|36|98|127|78|127
+077 Blown Bottle|Pipe|56|127|109|78|127
+078 Shakuhachi|Pipe|16|127|109|99|127
+079 Whistle|Pipe|73|127|97|89|127
+080 Ocarina|Pipe|30|100|85|83|127
+081 Square Lead|Lead|0|127|124|86|127
+082 Saw Lead|Lead|0|127|127|86|127
+083 Calliope Lead|Lead|45|101|127|83|127
+084 Chiff Lead|Lead|0|127|124|78|127
+085 Charang Lead|Lead|0|127|86|74|127
+086 Voice Lead|Lead|32|127|109|82|127
+087 Fifths Lead|Lead|0|124|97|103|127
+088 Bass + Lead|Lead|0|126|42|45|127
+089 New Age Pad|Pad|55|124|97|117|127
+090 Warm Pad|Pad|92|20|127|113|127
+091 Polysynth Pad|Pad|0|127|109|103|127
+092 Choir Pad|Pad|47|124|6|117|127
+093 Bowed Pad|Pad|56|114|2|115|127
+094 Metallic Pad|Pad|89|127|0|113|127
+095 Halo Pad|Pad|49|127|37|105|127
+096 Sweep Pad|Pad|100|127|59|109|127
+097 Rain FX|SynthFX|20|127|79|127|127
+098 Soundtrack FX|SynthFX|76|127|124|125|127
+099 Crystal FX|SynthFX|0|119|0|119|127
+100 Atmosphere FX|SynthFX|0|127|4|102|127
+101 Brightness FX|SynthFX|0|124|0|119|127
+102 Goblins FX|SynthFX|108|127|20|120|127
+103 Echoes FX|SynthFX|26|127|86|119|127
+104 Sci-fi FX|SynthFX|56|127|5|116|127
+105 Sitar|World|0|126|0|120|127
+106 Banjo|World|0|124|0|97|127
+107 Shamisen|World|0|114|0|100|127
+108 Koto|World|0|117|0|114|127
+109 Kalimba|World|0|108|0|102|127
+110 Bagpipe|World|40|78|109|86|127
+111 Fiddle|World|26|119|109|86|127
+112 Shanai|World|36|100|127|79|127
+113 Tinkle Bell|Perc|0|116|0|119|127
+114 Agogo|Perc|0|101|0|104|127
+115 Steel Drums|Perc|0|108|0|116|127
+116 Woodblock|Perc|0|127|127|89|127
+117 Taiko Drum|Perc|0|112|0|122|127
+118 Melodic Tom|Perc|0|117|0|118|127
+119 Synth Drum|Perc|0|88|0|95|127
+120 Reverse Cymbal|Perc|89|57|0|80|127
+121 Guitar Fret Noise|SFX|0|127|127|94|127
+122 Breath Noise|SFX|0|127|127|78|127
+123 Seashore|SFX|16|20|127|127|127
+124 Bird Tweet|SFX|16|127|127|70|127
+125 Telephone Ring|SFX|16|127|127|70|127
+126 Helicopter|SFX|118|20|127|106|127
+127 Applause|SFX|93|20|127|109|127
+128 Gunshot|SFX|0|127|127|100|127

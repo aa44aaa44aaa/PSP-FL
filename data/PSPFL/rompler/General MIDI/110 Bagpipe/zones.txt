@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 110 Bagpipe)
+z1.wav 57 0 57 1440 1730
+z2.wav 79 58 75 2157 2444
+z3.wav 79 76 86 2157 2444
+z4.wav 106 87 97 508 769
+z5.wav 106 98 102 508 769
+z6.wav 109 103 127 431 687

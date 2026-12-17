@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 010 Glockenspiel)
+z1.wav 94 0 50 6016 6340
+z2.wav 94 51 71 6016 6340
+z3.wav 94 72 84 6016 6340
+z4.wav 94 85 95 6016 6340
+z5.wav 109 96 127 800 1085

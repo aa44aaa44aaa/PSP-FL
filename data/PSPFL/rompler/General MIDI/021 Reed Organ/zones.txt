@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 021 Reed Organ)
+z1.wav 56 0 55 96 404
+z2.wav 68 56 61 101 409
+z3.wav 74 62 67 103 373
+z4.wav 80 68 73 87 353
+z5.wav 86 74 79 76 346
+z6.wav 92 80 84 67 333
+z7.wav 92 85 98 67 333
+z8.wav 104 99 108 64 324
+z9.wav 109 109 127 0 0

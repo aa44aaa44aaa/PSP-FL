@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 028 Clean Guitar)
+z1.wav 55 0 47 2513 2839
+z2.wav 64 48 59 2318 2609
+z3.wav 72 60 63 2328 2633
+z4.wav 77 64 68 1987 2263
+z5.wav 82 69 80 2083 2355
+z6.wav 82 81 93 2083 2355
+z7.wav 109 94 127 165 421

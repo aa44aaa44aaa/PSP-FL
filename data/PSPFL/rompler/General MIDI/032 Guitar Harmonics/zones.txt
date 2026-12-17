@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 032 Guitar Harmonics)
+z1.wav 66 0 58 1934 2258
+z2.wav 69 59 62 1742 2015
+z3.wav 73 63 67 766 1054
+z4.wav 76 68 89 539 902
+z5.wav 92 90 94 265 529
+z6.wav 92 95 97 265 529
+z7.wav 105 98 102 126 390
+z8.wav 111 103 127 134 390

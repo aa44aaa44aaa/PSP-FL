@@ -1,0 +1,4 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 049 String Ensemble 1)
+z1.wav 60 0 67 5938 29904
+z2.wav 72 68 79 7778 22192
+z3.wav 84 80 127 9708 21612

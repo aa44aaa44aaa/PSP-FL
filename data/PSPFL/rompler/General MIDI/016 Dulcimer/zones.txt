@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 016 Dulcimer)
+z1.wav 75 0 52 1061 1367
+z2.wav 75 53 58 1061 1367
+z3.wav 75 59 66 1061 1367
+z4.wav 80 67 74 894 1160
+z5.wav 80 75 82 894 1160
+z6.wav 80 83 89 894 1160
+z7.wav 107 90 96 214 470
+z8.wav 107 97 108 214 470
+z9.wav 107 109 127 214 470

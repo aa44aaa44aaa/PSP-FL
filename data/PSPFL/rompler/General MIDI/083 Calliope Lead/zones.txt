@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 083 Calliope Lead)
+z1.wav 77 0 76 1816 5222
+z2.wav 88 77 97 996 3230
+z3.wav 109 98 102 0 0
+z4.wav 109 103 108 0 0
+z5.wav 109 109 110 0 0
+z6.wav 112 111 127 50 2709

@@ -1,0 +1,2 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 078 Shakuhachi)
+z1.wav 79 0 127 15341 15621

@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 069 Oboe)
+z1.wav 61 0 63 22139 27004
+z2.wav 66 64 68 21868 26345
+z3.wav 70 69 73 14521 19121
+z4.wav 76 74 78 21454 25544
+z5.wav 81 79 83 19301 23560
+z6.wav 84 84 89 15448 20089
+z7.wav 92 90 127 7362 8539

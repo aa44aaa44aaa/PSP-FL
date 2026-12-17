@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 043 Cello)
+z1.wav 54 0 44 1695 2041
+z2.wav 58 45 56 1007 1281
+z3.wav 58 57 73 1007 1281
+z4.wav 86 74 87 698 968
+z5.wav 109 88 127 245 501

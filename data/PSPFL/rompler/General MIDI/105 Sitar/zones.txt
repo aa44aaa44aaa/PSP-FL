@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 105 Sitar)
+z1.wav 74 0 48 3403 3783
+z2.wav 74 49 60 3403 3783
+z3.wav 74 61 69 3403 3783
+z4.wav 74 70 75 3403 3783
+z5.wav 74 76 79 3403 3783
+z6.wav 98 80 90 756 1041
+z7.wav 109 91 127 250 506

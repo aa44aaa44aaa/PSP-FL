@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 108 Koto)
+z1.wav 66 0 58 2302 2560
+z2.wav 73 59 64 1581 1871
+z3.wav 78 65 96 2059 2317
+z4.wav 106 97 102 451 712
+z5.wav 106 103 108 451 712
+z6.wav 106 109 127 451 712

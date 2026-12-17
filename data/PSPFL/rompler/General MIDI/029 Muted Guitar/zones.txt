@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 029 Muted Guitar)
+z1.wav 55 0 47 1659 1985
+z2.wav 62 48 53 1739 2066
+z3.wav 67 54 57 1618 1942
+z4.wav 71 58 68 1561 1821
+z5.wav 82 69 76 1469 1741
+z6.wav 82 77 85 1469 1741
+z7.wav 82 86 98 1469 1741
+z8.wav 109 99 127 165 421

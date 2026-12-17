@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 061 French Horn)
+z1.wav 58 0 52 9224 14582
+z2.wav 65 53 59 7302 13178
+z3.wav 68 60 64 8658 14401
+z4.wav 75 65 117 9591 15774
+z5.wav 82 118 127 6467 17337

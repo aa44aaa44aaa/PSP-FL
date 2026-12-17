@@ -1,0 +1,4 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 056 Orchestra Hit)
+z1.wav 84 0 96 0 0
+z2.wav 84 97 108 0 0
+z3.wav 96 109 127 0 0

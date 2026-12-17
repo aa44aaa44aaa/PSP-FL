@@ -1,0 +1,5 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 119 Synth Drum)
+z1.wav 98 0 55 3798 4098
+z2.wav 98 56 89 3798 4098
+z3.wav 98 90 108 3798 4098
+z4.wav 98 109 127 3798 4098

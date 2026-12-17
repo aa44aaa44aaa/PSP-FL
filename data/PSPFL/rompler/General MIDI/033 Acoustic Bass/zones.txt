@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 033 Acoustic Bass)
+z1.wav 57 0 51 3674 3964
+z2.wav 57 52 63 3674 3964
+z3.wav 84 64 75 791 1070
+z4.wav 84 76 91 791 1070
+z5.wav 106 92 127 249 510

@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 039 Synth Bass 1)
+z1.wav 40 0 33 1623 2011
+z2.wav 40 34 42 1623 2011
+z3.wav 52 43 54 1353 1741
+z4.wav 64 55 59 1491 1782
+z5.wav 64 60 65 1491 1782
+z6.wav 74 66 74 1632 1959
+z7.wav 74 75 83 1632 1959
+z8.wav 94 84 98 115 387
+z9.wav 109 99 127 289 545

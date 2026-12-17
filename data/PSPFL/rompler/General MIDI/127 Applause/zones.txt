@@ -1,0 +1,3 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 127 Applause)
+z1.wav 111 0 111 0 4344
+z2.wav 112 112 127 0 4344

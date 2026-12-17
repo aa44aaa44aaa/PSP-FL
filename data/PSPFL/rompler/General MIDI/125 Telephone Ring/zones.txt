@@ -1,0 +1,2 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 125 Telephone Ring)
+z1.wav 88 0 127 0 0

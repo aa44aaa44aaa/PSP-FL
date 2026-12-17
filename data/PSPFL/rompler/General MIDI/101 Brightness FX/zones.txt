@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 101 Brightness FX)
+z1.wav 86 0 57 127 7961
+z2.wav 86 58 66 127 7961
+z3.wav 86 67 75 127 7961
+z4.wav 86 76 85 127 7961
+z5.wav 86 86 94 127 7961
+z6.wav 122 95 108 154 1001
+z7.wav 112 109 116 50 2709
+z8.wav 122 117 127 154 1001

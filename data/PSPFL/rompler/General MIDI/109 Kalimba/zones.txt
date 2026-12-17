@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 109 Kalimba)
+z1.wav 72 0 60 3138 3504
+z2.wav 72 61 76 3138 3504
+z3.wav 72 77 83 3138 3504
+z4.wav 92 84 96 874 1140
+z5.wav 92 97 108 874 1140
+z6.wav 92 109 127 874 1140

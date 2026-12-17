@@ -1,0 +1,42 @@
+PSP-FL - how to install
+=======================
+
+You need
+  - A PSP that runs homebrew (custom firmware like ARK-4 or PRO).
+    No custom firmware yet? Follow psp.cfw.guide first.
+  - About 40 MB free on the Memory Stick (the General MIDI bank is a lot
+    of small files), plus room for your own sounds.
+
+Install
+  1. Unzip this download.
+  2. Connect the PSP to your PC (Settings > USB Connection),
+     or put the Memory Stick in a card reader.
+  3. Copy the "PSP" folder from this zip to the top of the Memory Stick.
+     If your PC asks, merge it with the PSP folder that's already there.
+     PSP-FL ends up in PSP/GAME/PSPFL.
+  4. On the PSP: Game > Memory Stick > PSP-FL.
+
+Updating
+  Copy the new "PSP" folder over the old one. Your songs, samples
+  and kits don't get touched.
+
+Adding your sounds
+  In PSP-FL press SELECT > "USB: add sounds" and plug the PSP into your PC.
+    WAVs        -> PSP/GAME/PSPFL/samples
+    Drum kits   -> PSP/GAME/PSPFL/kits   (one folder per kit)
+    MIDI files  -> PSP/GAME/PSPFL/midi
+  Eject the PSP on the PC, then press O on the PSP. New sounds show up
+  at the top of the Browser under "Recently added".
+
+Where your stuff is
+  Songs    PSP/GAME/PSPFL/projects   (.dsfl, opens on DS-FL too)
+  Exports  PSP/GAME/PSPFL/exports    (WAV)
+
+Won't start?
+  - Check the path is exactly PSP/GAME/PSPFL/EBOOT.PBP.
+  - If other homebrew doesn't run either, your PSP needs custom firmware.
+  - Crashed? Send PSP/GAME/PSPFL/boot_log.txt in an issue:
+    github.com/y2krazybeats/PSP-FL/issues
+
+PSP-FL is free software (GPL-3.0). Made by y2krazy.
+Inspired by FL Studio, not affiliated with or endorsed by Image-Line.

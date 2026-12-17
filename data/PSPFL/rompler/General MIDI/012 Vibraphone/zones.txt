@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 012 Vibraphone)
+z1.wav 75 0 54 5458 5764
+z2.wav 75 55 63 5458 5764
+z3.wav 75 64 69 5458 5764
+z4.wav 85 70 75 3308 3569
+z5.wav 85 76 83 3308 3569
+z6.wav 85 84 90 3308 3569
+z7.wav 109 91 97 382 638
+z8.wav 109 98 108 382 638
+z9.wav 109 109 127 382 638

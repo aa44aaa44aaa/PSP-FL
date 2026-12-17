@@ -1,0 +1,193 @@
+# Every screen and pop-up of PSP-FL. Starts on the Channel rack.
+wait 20
+shot 01_rack
+tap sq
+wait 50
+shot 02_rack_playing
+tap sq
+tap tri
+wait 3
+shot 03_chan_sampler
+tap down
+stick 0 -100 10
+wait 12
+shot 04_chan_knob
+tap o
+tap down
+tap down
+tap down
+tap down
+tap down
+wait 2
+shot 05_rack_addrow
+tap x
+wait 5
+shot 06_browser
+tap down
+wait 15
+shot 07_browser_preview
+tap x
+wait 5
+hold l up 2
+hold l up 2
+tap x
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap right
+tap down
+tap down
+tap down
+tap x
+wait 10
+shot 08_browser_syrum
+hold l up 2
+hold l up 2
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+tap right
+tap down
+tap right
+tap down
+tap down
+tap down
+tap down
+tap down
+wait 3
+shot 09_browser_gm
+tap x
+wait 10
+hold l up 2
+hold l up 2
+tap down
+tap down
+tap down
+tap right
+wait 3
+shot 10_browser_kitfolder
+tap tri
+wait 5
+shot 11_browser_kitloaded
+tap up
+tap up
+tap right
+tap down
+tap right
+tap down
+wait 15
+shot 12_browser_samples
+tap r
+wait 3
+shot 13_rack_full
+tap up
+tap up
+tap up
+tap up
+tap up
+tap tri
+wait 3
+shot 14_chan_syrum
+tap down
+tap down
+tap down
+tap x
+wait 5
+hold x 30
+shot 15_syrum
+tap tri
+tap tri
+tap right
+tap right
+stick 0 100 10
+wait 12
+shot 16_syrum_filter
+tap o
+tap o
+tap down
+tap tri
+wait 3
+shot 17_chan_instrument
+tap o
+tap up
+tap up
+tap tri
+wait 3
+shot 18_chan_sampler
+tap o
+tap down
+tap down
+tap r
+wait 3
+tap x
+tap right
+tap right
+tap right
+tap right
+tap up
+tap up
+tap up
+tap x
+tap tri
+wait 3
+shot 19_chord
+tap down
+tap down
+tap x
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap down
+tap down
+tap x
+stick 100 0 15
+wait 15
+tap down
+tap down
+tap down
+tap down
+hold l x 2
+wait 2
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap right
+tap x
+wait 3
+shot t1_placed_half_step_off
+hold r right 2
+hold r right 2
+hold r right 2
+hold r right 2
+hold r right 2
+hold r right 2
+wait 3
+shot t2_nudged_quarter
+hold l x 2
+wait 3
+shot t3_snap_on_again
+tap down
+tap x
+wait 3
+shot t4_on_grid_note

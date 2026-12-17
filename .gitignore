@@ -1,0 +1,13 @@
+*.o
+*.su
+*.elf
+*.prx
+*.SFO
+EBOOT.PBP
+pspfl_host
+simms/
+shots*/
+snapshots/
+out/
+builds/*
+!builds/released/

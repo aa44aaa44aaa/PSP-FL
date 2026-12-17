@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 068 Baritone Sax)
+z1.wav 44 0 40 7935 9453
+z2.wav 48 41 44 8438 9647
+z3.wav 52 45 48 9400 10084
+z4.wav 56 49 52 10963 11613
+z5.wav 60 53 56 9010 9441
+z6.wav 64 57 60 10657 11067
+z7.wav 68 61 64 10927 11253
+z8.wav 72 65 127 6306 6564

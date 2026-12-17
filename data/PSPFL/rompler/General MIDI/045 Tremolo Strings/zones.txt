@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 045 Tremolo Strings)
+z1.wav 43 0 46 12552 26192
+z2.wav 48 47 55 8795 23664
+z3.wav 60 56 61 6072 20744
+z4.wav 67 62 70 6542 25182
+z5.wav 72 71 77 8687 23186
+z6.wav 79 78 83 7918 24648
+z7.wav 84 84 88 3952 13185
+z8.wav 91 89 95 12954 26189
+z9.wav 96 96 127 7136 14555

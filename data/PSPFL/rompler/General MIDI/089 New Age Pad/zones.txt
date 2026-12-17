@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 089 New Age Pad)
+z1.wav 67 0 61 9 5632
+z2.wav 78 62 73 9 4661
+z3.wav 93 74 81 34 4704
+z4.wav 93 82 92 34 4704
+z5.wav 112 93 127 50 2709

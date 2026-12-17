@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 044 Contrabass)
+z1.wav 50 0 40 2801 3237
+z2.wav 54 41 73 3844 4190
+z3.wav 90 74 88 501 765
+z4.wav 90 89 96 501 765
+z5.wav 109 97 127 245 501

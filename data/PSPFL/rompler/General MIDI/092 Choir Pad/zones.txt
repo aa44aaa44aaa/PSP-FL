@@ -1,0 +1,8 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 092 Choir Pad)
+z1.wav 95 0 61 92 3561
+z2.wav 95 62 69 92 3561
+z3.wav 95 70 77 92 3561
+z4.wav 95 78 87 92 3561
+z5.wav 95 88 97 92 3561
+z6.wav 95 98 102 92 3561
+z7.wav 122 103 127 154 1001

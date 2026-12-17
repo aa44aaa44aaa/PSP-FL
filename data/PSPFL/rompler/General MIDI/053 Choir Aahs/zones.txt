@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 053 Choir Aahs)
+z1.wav 59 0 11 0 5097
+z2.wav 39 12 42 4954 12843
+z3.wav 45 43 49 8243 18664
+z4.wav 51 50 55 8438 20711
+z5.wav 57 56 61 6969 16247
+z6.wav 66 62 69 6374 19940
+z7.wav 75 70 79 4600 15183
+z8.wav 81 80 127 4558 9369

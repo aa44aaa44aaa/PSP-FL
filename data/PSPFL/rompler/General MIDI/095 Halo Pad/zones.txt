@@ -1,0 +1,9 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 095 Halo Pad)
+z1.wav 76 0 57 18 4012
+z2.wav 76 58 69 18 4012
+z3.wav 80 70 77 16 6264
+z4.wav 80 78 85 16 6264
+z5.wav 80 86 97 16 6264
+z6.wav 122 98 108 31 496
+z7.wav 112 109 116 50 2709
+z8.wav 122 117 127 31 496

@@ -1,0 +1,10 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 103 Echoes FX)
+z1.wav 75 0 62 84 9259
+z2.wav 79 63 65 81 9175
+z3.wav 79 66 69 81 9175
+z4.wav 85 70 73 60 8788
+z5.wav 89 74 87 56 8943
+z6.wav 89 88 98 56 8943
+z7.wav 122 99 108 31 496
+z8.wav 112 109 116 50 2709
+z9.wav 122 117 127 31 496

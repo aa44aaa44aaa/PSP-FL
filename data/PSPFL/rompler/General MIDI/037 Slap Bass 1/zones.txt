@@ -1,0 +1,7 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 037 Slap Bass 1)
+z1.wav 43 0 37 5567 5893
+z2.wav 48 38 49 3094 3582
+z3.wav 48 50 61 3094 3582
+z4.wav 48 62 71 3094 3582
+z5.wav 84 72 96 330 609
+z6.wav 107 97 127 144 400

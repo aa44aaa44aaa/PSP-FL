@@ -1,0 +1,4 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 055 Synth Voice)
+z1.wav 76 0 69 18 4012
+z2.wav 80 70 92 16 6264
+z3.wav 122 93 127 31 496

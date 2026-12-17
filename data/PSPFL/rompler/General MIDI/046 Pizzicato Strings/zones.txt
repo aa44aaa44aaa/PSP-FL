@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 046 Pizzicato Strings)
+z1.wav 75 0 68 4075 4381
+z2.wav 84 69 83 3411 3690
+z3.wav 101 84 93 960 1224
+z4.wav 101 94 108 960 1224
+z5.wav 101 109 127 960 1224

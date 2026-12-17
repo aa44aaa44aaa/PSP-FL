@@ -1,0 +1,6 @@
+# file root lo hi loopStart loopEnd  (DS-FL General MIDI: 091 Polysynth Pad)
+z1.wav 67 0 61 9 5632
+z2.wav 78 62 73 9 4661
+z3.wav 93 74 85 11 4681
+z4.wav 93 86 92 11 4681
+z5.wav 112 93 127 50 2709
