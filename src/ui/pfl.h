@@ -95,6 +95,7 @@ int act_apply_bank(App *a, int ch, int bank, int inst, int addNew);
 int act_apply_synth(App *a, int ch, int menuPos, int addNew);
 int act_load_kit(App *a, const char *dir);
 void act_new_project(App *a);
+void act_new_project_template(App *a, int withDemo);
 void act_save(App *a, int asNew);
 void act_open(App *a, const char *file);
 void act_export(App *a, int song);
@@ -172,6 +173,7 @@ void br_prepare(void);
 
 void chan_draw(App *a, Surf *s);
 void chan_input(App *a, In *in);
+void menu_open(App *a);
 void menu_draw(App *a, Surf *s);
 void settings_open(App *a);
 void settings_draw(App *a, Surf *s);
