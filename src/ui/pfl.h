@@ -200,7 +200,7 @@ enum { KB_PROJECT = 0, KB_CHANNEL, KB_PATTERN, KB_TRACK };
 typedef struct { uint32_t handleUs, drawUs, presentUs; int fps10, audioPct, valid; } UiPerf;
 const UiPerf *ui_perf(void);
 
-typedef struct { int buf, light, voices, cpu, fps30, saver, perf, dead, knobDpad, theme; } Settings;
+typedef struct { int buf, light, voices, cpu, fps30, saver, perf, dead, knobDpad, theme, boost; } Settings;
 void autotgt_open(App *a);
 void autotgt_draw(App *a, Surf *s);
 void autotgt_input(App *a, In *in);
