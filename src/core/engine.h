@@ -183,7 +183,7 @@ typedef struct {
     void (*noteOn)(void *user, int ch, int vel, int semis, uint32_t offAbs);
     void (*slide)(void *user, int ch, int semis, uint32_t ticks, uint32_t offAbs);
     void *user;
-    void (*audio)(void *user, int ch, uint32_t offsetTicks);
+    void (*audio)(void *user, int ch, uint32_t offsetTicks, uint32_t lenTicks);
     void (*beat)(void *user, int accent);
 } SeqOut;
 
@@ -222,6 +222,7 @@ int engine_clip_bars(const Project *p, const Clip *c);
 int engine_clip_resize(Project *p, int idx, int bars);
 int engine_clip_place(Project *p, const Clip *proto, int track, int bar, int except);
 int engine_clip_split(Project *p, int idx, int atBar);
+int engine_clip_trim_start(Project *p, int idx, int deltaBars);
 int engine_channel_delete(Project *p, int ch);
 int engine_channel_dup(Project *p, int ch);
 void engine_clip_remove(Project *p, int idx);

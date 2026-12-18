@@ -191,6 +191,37 @@ shot 23b_playlist_split
 hold l o 2
 wait 2
 hold l down 2
+wait 2
+tap down
+tap left
+tap left
+tap left
+tap left
+tap left
+tap left
+tap left
+tap left
+tap tri
+wait 2
+tap down
+tap down
+tap down
+tap down
+tap down
+tap down
+wait 2
+tap x
+wait 5
+shot 23c_br_drop_wav
+tap x
+wait 5
+shot 23d_playlist_wav
+tap tri
+wait 3
+shot 23e_clipmenu
+tap o
+wait 2
+hold l o 2
 wait 3
 tap start
 tap sq

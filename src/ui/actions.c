@@ -104,6 +104,7 @@ void act_set_pattern(App *a, int pat)
     if (pat < 0 || pat >= DSFL_PATTERNS) return;
     a->proj.curPat = (uint8_t)pat;
     a->plBrush = pat;
+    a->plAudioCh = -1;
     a->rkPage = 0;
     app_status(a, a->proj.pat[pat].name);
 }
@@ -228,6 +229,109 @@ int act_load_sample(App *a, int ch, const char *path)
     snprintf(msg, sizeof(msg), "Can't load: %s", err);
     app_status(a, msg);
     return 0;
+}
+
+uint32_t act_audio_real_bars_q8(const App *a, int ch)
+{
+    if (ch < 0 || ch >= a->proj.numChannels) return 256u;
+    uint32_t fr = audio_frames(ch), sr = audio_sample_rate(ch);
+    if (!fr || !sr) return 256u;
+    uint32_t effBpm = (uint32_t)engine_clamp_bpm(a->proj.ch[ch].srcBpm ? a->proj.ch[ch].srcBpm : a->proj.bpm);
+    uint64_t q8 = ((uint64_t)fr * effBpm * 256u) / ((uint64_t)sr * 240u);
+    return q8 < 8u ? 8u : (uint32_t)q8;
+}
+
+int act_audio_clip_bars(const App *a, int ch)
+{
+    if (ch < 0 || ch >= a->proj.numChannels) return 1;
+    uint32_t fr = audio_frames(ch), sr = audio_sample_rate(ch);
+    if (!fr || !sr) return 1;
+    uint32_t ms = (uint32_t)((uint64_t)fr * 1000u / sr);
+    uint32_t bpm = (uint32_t)engine_clamp_bpm(a->proj.ch[ch].srcBpm ? a->proj.ch[ch].srcBpm : a->proj.bpm);
+    uint32_t barMs = 240000u / bpm;
+    int bars = barMs ? (int)((ms + barMs * 95u / 100u) / barMs) : 1;
+    if (bars < 1) bars = 1;
+    if (bars > 64) bars = 64;
+    return bars;
+}
+
+static int pl_range_free(const Project *p, int track, int bar, int bars)
+{
+    if (track < 0 || track >= DSFL_PL_TRACKS || bar < 0 || bar + bars > DSFL_PL_BARS) return 0;
+    for (int b = bar; b < bar + bars; b++)
+        if (engine_clip_at(p, track, b) >= 0 || engine_auto_at(p, track, b) >= 0) return 0;
+    return 1;
+}
+
+int act_drop_wav_to_playlist(App *a, const char *path)
+{
+    Project *p = &a->proj;
+    int ch = -1, added = 0;
+    for (int c = 0; c < p->numChannels; c++) {
+        if (p->ch[c].type == CH_SAMPLER && !strcmp(p->ch[c].samplePath, path) && audio_frames(c) > 0) {
+            ch = c;
+            break;
+        }
+    }
+    if (ch < 0 && p->numChannels >= DSFL_CHANNELS) {
+        app_status(a, "Channel rack is full (16)");
+        return 0;
+    }
+
+    hist_push(a);
+    s_hMute = 1;
+    if (ch < 0) {
+        ch = act_add_channel(a, CH_SAMPLER, KIT_NONE);
+        if (ch < 0) {
+            s_hMute = 0;
+            return 0;
+        }
+        added = 1;
+        if (!act_load_sample(a, ch, path)) {
+            app_lock();
+            engine_channel_delete(p, ch);
+            app_unlock();
+            audio_channels_shifted(ch);
+            if (a->sel >= p->numChannels) a->sel = p->numChannels - 1;
+            a->rkRow = a->sel;
+            s_hMute = 0;
+            return 0;
+        }
+    }
+    s_hMute = 0;
+
+    int bars = act_audio_clip_bars(a, ch);
+    int tr = -1;
+    for (int off = 0; off < DSFL_PL_TRACKS; off++) {
+        int cand = (a->plTrack + off) % DSFL_PL_TRACKS;
+        if (pl_range_free(p, cand, a->plBar, bars)) {
+            tr = cand;
+            break;
+        }
+    }
+    if (tr < 0) {
+        app_status(a, added ? "Loaded to channel - no free playlist track here" : "No free playlist track at this bar");
+        return 0;
+    }
+
+    app_lock();
+    int ci = engine_clip_add_audio(p, tr, a->plBar, ch, bars);
+    app_unlock();
+    if (ci < 0) {
+        app_status(a, "Playlist is full");
+        return 0;
+    }
+
+    a->plTrack = tr;
+    if (a->plTrack < a->plTScroll) a->plTScroll = a->plTrack;
+    if (a->plTrack >= a->plTScroll + 10) a->plTScroll = a->plTrack - 9;
+    a->plAudioCh = ch;
+    a->brDropPl = 0;
+    act_set_screen(a, SC_PLAYLIST);
+    char msg[72];
+    snprintf(msg, sizeof(msg), "Dropped %s (%d bar%s) to track %d", p->ch[ch].name, bars, bars == 1 ? "" : "s", tr + 1);
+    app_status(a, msg);
+    return 1;
 }
 
 static int has_word(const char *n, const char *w)
@@ -406,6 +510,7 @@ void act_project_changed(App *a, const char *msg)
     a->rkRow = a->sel;
     a->rkScroll = a->rkPage = a->plScroll = a->prScroll = 0;
     a->plBrush = a->proj.curPat;
+    a->plAudioCh = -1;
     s_hCount = s_hRedo = 0;
     a->dirty = 0;
     if (m[0]) {
@@ -571,6 +676,8 @@ void act_channel_delete(App *a, int ch)
     app_unlock();
     audio_channels_shifted(ch);
     if (a->sel >= p->numChannels) a->sel = p->numChannels - 1;
+    if (a->plAudioCh == ch) a->plAudioCh = -1;
+    else if (a->plAudioCh > ch) a->plAudioCh--;
     a->rkRow = a->sel;
     app_status(a, "Channel deleted (L+\x0F undo)");
 }

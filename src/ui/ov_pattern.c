@@ -2,14 +2,15 @@
 #include <string.h>
 #include "pfl.h"
 #include "app.h"
+#include "audio_ds.h"
 #include "plat.h"
 #include "storage.h"
 #include "wifi_http.h"
 #include "qrcodegen.h"
 
-enum { PM_NEW, PM_RENAME, PM_CLONE, PM_SPLIT, PM_COLOUR, PM_DELETE, PM_SEP, PM_AUTO, PM_TRENAME, PM_TCOLOUR, PM_N };
+enum { PM_NEW, PM_RENAME, PM_CLONE, PM_SPLIT, PM_COLOUR, PM_DELETE, PM_SEP, PM_AUDIO, PM_AUTO, PM_TRENAME, PM_TCOLOUR, PM_N };
 static const char *k_pm[PM_N] = { "New empty pattern", "Rename pattern", "Clone pattern", "Split by channel", "Pattern colour...", "Delete pattern", "",
-    "New automation clip...", "Rename track", "Track colour..." };
+    "Drop WAV audio clip...", "New automation clip...", "Rename track", "Track colour..." };
 #define PM_X 150
 #define PM_Y (TB_H + 40)
 #define PM_W 180
@@ -112,9 +113,200 @@ void patmenu_input(App *a, In *in)
         app_unlock();
         app_status(a, "Pattern deleted (Undo: L + Circle)");
         break;
+    case PM_AUDIO: {
+        a->sndTarget = -1;
+        act_set_screen(a, SC_BROWSER);
+        a->brDropPl = 1;
+        char msg[64];
+        snprintf(msg, sizeof(msg), "Pick a WAV for track %d, bar %d", a->plTrack + 1, a->plBar + 1);
+        app_status(a, msg);
+        break;
+    }
     case PM_AUTO: autotgt_open(a); break;
     case PM_TRENAME: kb_open(a, KB_TRACK, p->trackName[a->plTrack]); break;
     case PM_TCOLOUR: colour_open(a, COL_TRACK, a->plTrack); break;
+    }
+}
+
+enum { CM_CUT, CM_TRIMS, CM_UNTRIMS, CM_SLIP, CM_SPEED, CM_SEP, CM_CHAN, CM_PATMENU, CM_N };
+static const char *const k_cm[CM_N] = { "Cut clip here", "Trim start (+1 bar)", "Untrim start (-1 bar)", "Slip offset", "Speed", "",
+    "Sample settings...", "Pattern / track menu..." };
+#define CM_W 228
+#define CM_X ((GW - CM_W) / 2)
+#define CM_Y (TB_H + 36)
+#define CM_RH 15
+#define CM_SEP_H 6
+static int s_cm, s_cmClip;
+
+static int cm_y(int i)
+{
+    int y = CM_Y + TITLE_H + 4;
+    for (int k = 0; k < i; k++) y += k_cm[k][0] ? CM_RH : CM_SEP_H;
+    return y;
+}
+
+static int cm_fit_bpm(int ch, int bars)
+{
+    uint32_t fr = audio_frames(ch), sr = audio_sample_rate(ch);
+    if (!fr || !sr || bars < 1) return 0;
+    uint64_t bpm = ((uint64_t)bars * sr * 240u + fr / 2u) / fr;
+    if (bpm < 40u || bpm > 300u) return 0;
+    return (int)bpm;
+}
+
+void clipmenu_open(App *a, int ci)
+{
+    s_cmClip = ci;
+    s_cm = 0;
+    a->overlay = OV_CLIPMENU;
+}
+
+void clipmenu_draw(App *a, Surf *s)
+{
+    Project *p = &a->proj;
+    if (s_cmClip < 0 || s_cmClip >= DSFL_MAX_CLIPS || !p->clips[s_cmClip].used) {
+        a->overlay = OV_NONE;
+        return;
+    }
+    const Clip *c = &p->clips[s_cmClip];
+    int ch = c->pat < p->numChannels ? c->pat : 0;
+    int len = engine_clip_bars(p, c);
+    char t[48];
+    snprintf(t, sizeof(t), "Audio clip - %s", p->ch[ch].name);
+    int h = cm_y(CM_N) - CM_Y + 4;
+    ui_dialog(s, CM_X, CM_Y, CM_W, h, t);
+    int canCut = a->plBar > c->bar && a->plBar < c->bar + len;
+    int canTrim = len > 1;
+    int canUntrim = c->off > 0 && c->bar > 0 && len < 64 && engine_clip_at(p, c->track, c->bar - 1) < 0 && engine_auto_at(p, c->track, c->bar - 1) < 0;
+    for (int i = 0; i < CM_N; i++) {
+        int y = cm_y(i);
+        if (!k_cm[i][0]) {
+            gfx_hline(s, CM_X + 6, y + CM_SEP_H / 2, CM_W - 12, C_LINE);
+            continue;
+        }
+        int cur = i == s_cm;
+        int dim = (i == CM_CUT && !canCut) || (i == CM_TRIMS && !canTrim) || (i == CM_UNTRIMS && !canUntrim);
+        if (cur) gfx_fill(s, CM_X + 3, y, CM_W - 6, CM_RH - 1, HEXC(0x4A555C));
+        char lb[48], rv[28] = "";
+        if (i == CM_CUT) {
+            if (canCut) snprintf(lb, sizeof(lb), "Cut clip at bar %d", a->plBar + 1);
+            else snprintf(lb, sizeof(lb), "Cut clip (move right)");
+        } else snprintf(lb, sizeof(lb), "%s", k_cm[i]);
+        if (i == CM_SLIP) snprintf(rv, sizeof(rv), "\x1A +%d bar \x1B", (int)c->off);
+        if (i == CM_SPEED) {
+            if (p->ch[ch].srcBpm) snprintf(rv, sizeof(rv), "\x1A Fit %d bar \x1B", len);
+            else snprintf(rv, sizeof(rv), "\x1A Original \x1B");
+        }
+        int lw = rv[0] ? 96 : CM_W - 20;
+        ui_text_box(s, F_SMALL, CM_X + 10, y, lw, CM_RH - 1, lb, dim ? HEXC(0x7E8A91) : cur ? HEXC(0xFFC27A) : C_TEXT, AL_L);
+        if (rv[0]) ui_text_box(s, F_SMALL, CM_X + 108, y, CM_W - 118, CM_RH - 1, rv, cur ? C_ACCENT : C_TEXT, AL_R);
+    }
+}
+
+void clipmenu_input(App *a, In *in)
+{
+    Project *p = &a->proj;
+    if (s_cmClip < 0 || s_cmClip >= DSFL_MAX_CLIPS || !p->clips[s_cmClip].used) {
+        a->overlay = OV_NONE;
+        return;
+    }
+    if (in->rep & BT_UP) do s_cm = (s_cm + CM_N - 1) % CM_N; while (!k_cm[s_cm][0]);
+    if (in->rep & BT_DOWN) do s_cm = (s_cm + 1) % CM_N; while (!k_cm[s_cm][0]);
+    if (in->down & BT_CIR) { a->overlay = OV_NONE; return; }
+
+    Clip *c = &p->clips[s_cmClip];
+    int ch = c->pat < p->numChannels ? c->pat : 0;
+    int len = engine_clip_bars(p, c);
+    int d = (in->rep & BT_RIGHT) ? 1 : (in->rep & BT_LEFT) ? -1 : 0;
+    if (d && s_cm == CM_SLIP) {
+        int no = (int)c->off + d;
+        if (no < 0) no = 0;
+        if (no > 63) no = 63;
+        if (no != c->off) {
+            hist_push(a);
+            app_lock();
+            c->off = (uint8_t)no;
+            app_unlock();
+        }
+        return;
+    }
+    if ((d || (in->down & BT_CRO)) && s_cm == CM_SPEED) {
+        if (p->ch[ch].srcBpm) {
+            hist_push(a);
+            app_lock();
+            p->ch[ch].srcBpm = 0;
+            app_unlock();
+            app_status(a, "Audio speed: original");
+        } else {
+            int fb = cm_fit_bpm(ch, len);
+            if (!fb) app_status(a, "Sample length out of stretch range");
+            else {
+                hist_push(a);
+                app_lock();
+                p->ch[ch].srcBpm = (uint16_t)fb;
+                app_unlock();
+                char msg[64];
+                snprintf(msg, sizeof(msg), "Fit to %d bar%s (src %d BPM)", len, len == 1 ? "" : "s", fb);
+                app_status(a, msg);
+            }
+        }
+        return;
+    }
+    if (!(in->down & BT_CRO)) return;
+    switch (s_cm) {
+    case CM_CUT:
+        if (a->plBar > c->bar && a->plBar < c->bar + len) {
+            hist_push(a);
+            app_lock();
+            int nc = engine_clip_split(p, s_cmClip, a->plBar);
+            app_unlock();
+            a->overlay = OV_NONE;
+            if (nc >= 0) {
+                char msg[64];
+                snprintf(msg, sizeof(msg), "Cut clip at bar %d (L+\x0F undo)", a->plBar + 1);
+                app_status(a, msg);
+            } else app_status(a, "Playlist is full");
+        } else app_status(a, "Move cursor inside the clip to cut it");
+        break;
+    case CM_TRIMS:
+        if (len > 1) {
+            hist_push(a);
+            app_lock();
+            int ok = engine_clip_trim_start(p, s_cmClip, 1);
+            app_unlock();
+            if (ok) {
+                if (a->plBar < c->bar) a->plBar = c->bar;
+                app_status(a, "Trimmed start +1 bar");
+            }
+        } else app_status(a, "Already 1 bar long");
+        break;
+    case CM_UNTRIMS:
+        if (c->off > 0) {
+            hist_push(a);
+            app_lock();
+            int ok = engine_clip_trim_start(p, s_cmClip, -1);
+            app_unlock();
+            if (ok) app_status(a, "Untrimmed start -1 bar");
+            else app_status(a, "No room before this clip");
+        } else app_status(a, "Already at sample start");
+        break;
+    case CM_SLIP:
+        if (c->off < 63) {
+            hist_push(a);
+            app_lock();
+            c->off++;
+            app_unlock();
+        }
+        break;
+    case CM_CHAN:
+        a->overlay = OV_NONE;
+        act_select_channel(a, ch);
+        a->chSel = 0;
+        a->overlay = OV_CHAN;
+        break;
+    case CM_PATMENU:
+        patmenu_open(a);
+        break;
     }
 }
 
