@@ -66,6 +66,12 @@ wait 2
 tap right
 wait 130
 shot set05_all
+tap down
+wait 2
+tap right
+tap right
+wait 4
+shot set05_boost
 tap o
 wait 200
 shot set06_meter

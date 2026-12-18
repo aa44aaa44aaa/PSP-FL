@@ -76,6 +76,20 @@ static uint32_t s_used, s_budget, s_perSampleMax;
 
 static volatile uint32_t s_cpuAcc, s_cpuBudget;
 static int s_cpuSmooth;
+static int s_boostDb;
+static uint32_t s_boostQ8 = 256;
+
+static inline int16_t soft_limit(int32_t x)
+{
+    enum { KNEE = 24576, HEAD = 8191 };
+    int neg = x < 0;
+    uint32_t a = neg ? (uint32_t)(-x) : (uint32_t)x;
+    if (a <= KNEE) return (int16_t)x;
+    uint32_t e = a - KNEE;
+    uint32_t y = KNEE + (uint32_t)(((uint64_t)HEAD * e) / (HEAD + e));
+    if (y > 32767u) y = 32767u;
+    return neg ? (int16_t)(-(int32_t)y) : (int16_t)y;
+}
 
 #define SCOPE_N 512
 static int16_t s_scope[SCOPE_N];
@@ -93,6 +107,12 @@ static mm_word stream_cb(mm_word length, mm_addr dest, mm_stream_formats format)
     (void)format;
     u16 t0 = timerTick(CPU_TIMER);
     mixer_render(&s_mix, s_proj, s_tr, (int16_t *)dest, length);
+    uint32_t bq = s_boostQ8;
+    if (bq > 256u) {
+        int16_t *d = (int16_t *)dest;
+        uint32_t ns = (uint32_t)length * 2u;
+        for (uint32_t i = 0; i < ns; i++) d[i] = soft_limit(((int32_t)d[i] * (int32_t)bq) >> 8);
+    }
     if (s_scopeOn && s_tr->playing) {
         const int16_t *d = (const int16_t *)dest;
         uint32_t n = length > SCOPE_N ? SCOPE_N : length, w = s_scopeW;
@@ -866,6 +886,17 @@ void audio_set_vibrato(int ch, int cents)
     s_mix.vibCh = (int8_t)ch;
 }
 void audio_set_metro_level(int l) { s_mix.metroLevel = (uint8_t)l; }
+void audio_set_boost(int db)
+{
+    static const int k_db[] = { 0, 3, 6, 9, 12 };
+    static const uint32_t k_q8[] = { 256, 362, 512, 722, 1020 };
+    int idx = 0;
+    for (int i = 0; i < 5; i++)
+        if (db >= k_db[i]) idx = i;
+    s_boostDb = k_db[idx];
+    s_boostQ8 = k_q8[idx];
+}
+int audio_boost(void) { return s_boostDb; }
 void audio_set_meters(int on) { s_mix.trackMeters = (uint8_t)(on != 0); }
 
 void audio_set_synth_voices(int n) { s_mix.synthVoices = (uint8_t)(n < 1 ? 1 : n > 16 ? 16 : n); }

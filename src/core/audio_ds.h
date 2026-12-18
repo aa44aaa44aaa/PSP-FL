@@ -43,6 +43,8 @@ int audio_buffer_frames(void);
 void audio_set_voices(int n);
 void audio_set_synth_voices(int n);
 void audio_set_metro_level(int l);
+void audio_set_boost(int db);
+int audio_boost(void);
 void audio_set_meters(int on);
 void audio_set_vibrato(int ch, int cents);
 int audio_synth_voices(void);
