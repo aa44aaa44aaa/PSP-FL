@@ -169,7 +169,7 @@ static void draw_hints(App *a, Surf *s)
     }
     static const char *const br[] = { "\x0E""load", "\x10""folder as kit", "\x11""play", "\x12\x13""windows", "\x1C""menu" };
     static const char *const rk[] = { "\x0E""step", "\x0F""clear", "\x10""channel", "\x11""play", "\x12\x13""windows" };
-    static const char *const ro[] = { "\x0E""note", "\x0F""delete", "\x10""chords", "\x11""play", "\x12\x13""windows" };
+    static const char *const ro[] = { "\x0E""note", "\x0F""delete", "\x10""chords", "\x12+\x10""scale", "\x11""play", "\x12\x13""windows" };
     static const char *const pl[] = { "\x0E""place", "\x0F""delete", "\x12+\x1E""pattern", "\x11""play", "\x12\x13""windows" };
     const char *const mx[] = { KNOB_HINT, "\x0E""solo", "\x0F""mute", "\x11""play", "\x12\x13""windows" };
     const char *const ov[] = { "\x05""move", KNOB_HINT, "\x0E""ok", "\x0F""close" };
@@ -223,6 +223,16 @@ static void draw_hints(App *a, Surf *s)
         else ui_hints(s, t2, 3);
         return;
     }
+    if (a->overlay == OV_CHORD) {
+        static const char *const cd[] = { "\x1E""chord", "\x0E""ok", "\x12\x13""scale", "\x0F""close" };
+        ui_hints(s, cd, 4);
+        return;
+    }
+    if (a->overlay == OV_SCALE) {
+        static const char *const sc[] = { "\x1E""pick", "\x1F""root / snap", "\x0E""set", "\x12\x13""chords", "\x0F""close" };
+        ui_hints(s, sc, 5);
+        return;
+    }
     if (a->overlay == OV_HELP) {
         static const char *const hp[] = { "\x1E""topic", "\x0F""close" };
         ui_hints(s, hp, 2);
@@ -243,7 +253,7 @@ static void draw_hints(App *a, Surf *s)
         return;
     }
     const char *const *t[SC_COUNT] = { br, rk, ro, pl, mx };
-    ui_hints(s, t[a->scr], 5);
+    ui_hints(s, t[a->scr], a->scr == SC_ROLL ? 6 : 5);
 }
 
 static void draw_perf(Surf *s)
@@ -279,6 +289,7 @@ static void draw_all(App *a)
     case OV_FILES: files_draw(a, s); break;
     case OV_HELP: help_draw(a, s); break;
     case OV_CHORD: chord_draw(a, s); break;
+    case OV_SCALE: scale_draw(a, s); break;
     case OV_KB: kb_draw(a, s); break;
     case OV_GB: gb_draw(a, s); break;
     case OV_SETTINGS: settings_draw(a, s); break;
@@ -407,6 +418,7 @@ static void handle(App *a, In *in)
     case OV_SYRUM: syr_input(a, in); return;
     case OV_HELP: help_input(a, in); return;
     case OV_CHORD: chord_input(a, in); return;
+    case OV_SCALE: scale_input(a, in); return;
     case OV_GB: gb_input(a, in); return;
     case OV_SETTINGS: settings_input(a, in); return;
     case OV_THEME: theme_input(a, in); return;

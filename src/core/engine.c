@@ -803,3 +803,88 @@ void engine_apply_auto(Project *p, uint32_t songTick)
         auto_set(p, a->target, a->idx, engine_auto_y(a, x));
     }
 }
+
+static const char *const k_noteNames[12] = { "C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B" };
+static const struct {
+    const char *name;
+    const char *abbr;
+    uint16_t mask;
+} k_scales[SCALE_COUNT] = {
+    { "Off", "Off", 0x0FFF },
+    { "Major", "Maj", 0x0AB5 },
+    { "Minor", "Min", 0x05AD },
+    { "Harmonic min", "HMin", 0x09AD },
+    { "Melodic min", "MMin", 0x0AAD },
+    { "Maj pentatonic", "MajP", 0x0295 },
+    { "Min pentatonic", "MinP", 0x04A9 },
+    { "Blues", "Blues", 0x04E9 },
+    { "Dorian", "Dor", 0x06AD },
+    { "Phrygian", "Phr", 0x05AB },
+    { "Phrygian dom", "PhrD", 0x05B3 },
+    { "Lydian", "Lyd", 0x0AD5 },
+    { "Mixolydian", "Mix", 0x06B5 },
+};
+
+const char *engine_note_name(int pc)
+{
+    int i = ((pc % 12) + 12) % 12;
+    return k_noteNames[i];
+}
+
+const char *engine_scale_name(int scale)
+{
+    if (scale < 0 || scale >= SCALE_COUNT) scale = SCALE_OFF;
+    return k_scales[scale].name;
+}
+
+const char *engine_scale_short(int scale)
+{
+    if (scale < 0 || scale >= SCALE_COUNT) scale = SCALE_OFF;
+    return k_scales[scale].abbr;
+}
+
+uint16_t engine_scale_mask(int scale)
+{
+    if (scale < 0 || scale >= SCALE_COUNT) scale = SCALE_OFF;
+    return k_scales[scale].mask;
+}
+
+int engine_scale_has(int root, int scale, int key)
+{
+    if (scale <= SCALE_OFF || scale >= SCALE_COUNT) return 1;
+    int rel = ((key - root) % 12 + 12) % 12;
+    return (k_scales[scale].mask >> rel) & 1;
+}
+
+int engine_scale_is_root(int root, int scale, int key)
+{
+    if (scale <= SCALE_OFF || scale >= SCALE_COUNT) return 0;
+    return (((key - root) % 12 + 12) % 12) == 0;
+}
+
+int engine_scale_step(int root, int scale, int key, int dir)
+{
+    if (key < 0) key = 0;
+    if (key > 127) key = 127;
+    if (dir == 0) return key;
+    int step = dir > 0 ? 1 : -1;
+    if (scale <= SCALE_OFF || scale >= SCALE_COUNT) {
+        int nk = key + step;
+        return nk < 0 ? 0 : nk > 127 ? 127 : nk;
+    }
+    for (int k = key + step; k >= 0 && k <= 127; k += step)
+        if (engine_scale_has(root, scale, k)) return k;
+    return key;
+}
+
+int engine_scale_snap(int root, int scale, int key)
+{
+    if (key < 0) key = 0;
+    if (key > 127) key = 127;
+    if (engine_scale_has(root, scale, key)) return key;
+    for (int d = 1; d < 12; d++) {
+        if (key - d >= 0 && engine_scale_has(root, scale, key - d)) return key - d;
+        if (key + d <= 127 && engine_scale_has(root, scale, key + d)) return key + d;
+    }
+    return key;
+}

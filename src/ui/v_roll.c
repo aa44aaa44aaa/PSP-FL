@@ -111,13 +111,16 @@ void roll_draw(App *a, Surf *s)
 {
     Project *p = &a->proj;
     Channel *c = &p->ch[a->sel];
-    char t[48], right[64], kn[8];
+    char t[48], right[80], kn[8];
     int si = 0;
     for (int i = 0; i < N_SNAPS; i++)
         if (k_snaps[i] == a->prSnap) si = i;
+    int ci = a->chord >= 0 && a->chord < chord_count() ? a->chord : 0;
     snprintf(t, sizeof(t), "Piano roll - %s", c->name);
-    snprintf(right, sizeof(right), "%s   snap %s   stamp %s", p->pat[p->curPat].name, k_snapName[si],
-        chord_name(a->chord >= 0 && a->chord < chord_count() ? a->chord : 0));
+    if (p->scaleType != SCALE_OFF)
+        snprintf(right, sizeof(right), "%s   %s %s%s   snap %s   stamp %s", p->pat[p->curPat].name, engine_note_name(p->scaleRoot),
+            engine_scale_short(p->scaleType), p->scaleSnap ? " lock" : "", k_snapName[si], chord_name(ci));
+    else snprintf(right, sizeof(right), "%s   snap %s   stamp %s", p->pat[p->curPat].name, k_snapName[si], chord_name(ci));
     ui_window(s, WIN_X, WIN_Y, WIN_W, WIN_H, t, right);
     int vt = vis_ticks(a), pt = pat_ticks(a);
 
@@ -126,6 +129,9 @@ void roll_draw(App *a, Surf *s)
     for (int r = 0; r < PR_ROWS; r++) {
         int key = a->prLowKey + PR_ROWS - 1 - r, y = PR_GY + r * PR_KH;
         int blk = key_black(key);
+        int scOn = p->scaleType != SCALE_OFF;
+        int inSc = scOn ? engine_scale_has(p->scaleRoot, p->scaleType, key) : 0;
+        int isRoot = scOn ? engine_scale_is_root(p->scaleRoot, p->scaleType, key) : 0;
         gfx_fill(s, PR_KX, y, PR_KW, PR_KH, KEYC(HEXC(0xE8EBED)));
         gfx_hline(s, PR_KX, y + PR_KH - 1, PR_KW, KEYC(HEXC(0xB9C0C5)));
         int cur = key == a->prKey;
@@ -133,9 +139,15 @@ void roll_draw(App *a, Surf *s)
         if (cur && !blk) gfx_fill(s, PR_KX, y, PR_KW, PR_KH - 1, KEYC(gfx_mix(HEXC(0xE8EBED), C_ACCENT, 9)));
         if (blk) gfx_fill(s, PR_KX, y + 1, 22, PR_KH - 2, KEYC(cur ? gfx_mix(HEXC(0x22272A), C_ACCENT, 10) : HEXC(0x22272A)));
         if (cur) audit_obj(PR_KX, blk ? y + 1 : y, blk ? 22 : PR_KW, blk ? PR_KH - 2 : PR_KH - 1, "(key cursor)");
+        if (isRoot) {
+            gfx_fill(s, PR_KX + PR_KW - 3, y + 1, 2, PR_KH - 3, skin_get() == SKIN_GAMEBOY ? HEXC(0x081820) : C_ACCENT);
+            audit_inside(PR_KX + PR_KW - 3, y + 1, 2, PR_KH - 3, PR_KX, y, PR_KW, PR_KH - 1, 1, "scale root");
+        }
 
-        gfx_fill(s, PR_GX, y, PR_GW, PR_KH, blk ? HEXC(0x2B383E) : HEXC(0x34444B));
-        gfx_hline(s, PR_GX, y + PR_KH - 1, PR_GW, key % 12 == 0 ? HEXC(0x56696F) : HEXC(0x1F2A30));
+        Col rowC = scOn ? (isRoot ? HEXC(0x41555E) : inSc ? HEXC(0x36474F) : HEXC(0x222C32)) : (blk ? HEXC(0x2B383E) : HEXC(0x34444B));
+        Col lineC = key % 12 == 0 ? HEXC(0x56696F) : isRoot ? HEXC(0x4E646E) : HEXC(0x1F2A30);
+        gfx_fill(s, PR_GX, y, PR_GW, PR_KH, rowC);
+        gfx_hline(s, PR_GX, y + PR_KH - 1, PR_GW, lineC);
     }
     for (int r = 0; r < PR_ROWS; r++) {
         int key = a->prLowKey + PR_ROWS - 1 - r;
@@ -245,6 +257,10 @@ void roll_input(App *a, In *in)
     int pt = pat_ticks(a), vt = vis_ticks(a);
     int under = note_here(a);
     if (in->L) {
+        if (in->down & BT_TRI) {
+            scale_open(a);
+            return;
+        }
         if (in->rep & BT_UP && a->prKey + 12 <= 127) a->prKey += 12, a->prLowKey += 12;
         if (in->rep & BT_DOWN && a->prKey - 12 >= 0) a->prKey -= 12, a->prLowKey -= 12;
         int si = 0;
@@ -274,7 +290,10 @@ void roll_input(App *a, In *in)
             int dt = (in->rep & BT_RIGHT) ? a->prSnap : (in->rep & BT_LEFT) ? -a->prSnap : 0;
             if (dk || dt) {
                 if (in->down & (BT_UP | BT_DOWN | BT_LEFT | BT_RIGHT)) hist_push(a);
-                int nk = n->key + dk, ns = n->start + dt;
+                int nk = (dk && p->scaleType != SCALE_OFF && p->scaleSnap)
+                    ? engine_scale_step(p->scaleRoot, p->scaleType, n->key, dk)
+                    : n->key + dk;
+                int ns = n->start + dt;
                 if (nk >= 0 && nk <= 127 && ns >= 0 && ns + n->len <= pt) {
                     app_lock();
                     n->key = (uint8_t)nk;
@@ -300,8 +319,9 @@ void roll_input(App *a, In *in)
             app_status(a, p->notes[under].flags & NOTE_SLIDE ? "Slide on (glides into this note)" : "Slide off");
         }
     } else {
-        if (in->rep & BT_UP && a->prKey < 127) a->prKey++;
-        if (in->rep & BT_DOWN && a->prKey > 0) a->prKey--;
+        int snapSc = p->scaleType != SCALE_OFF && p->scaleSnap;
+        if (in->rep & BT_UP) a->prKey = snapSc ? engine_scale_step(p->scaleRoot, p->scaleType, a->prKey, 1) : (a->prKey < 127 ? a->prKey + 1 : 127);
+        if (in->rep & BT_DOWN) a->prKey = snapSc ? engine_scale_step(p->scaleRoot, p->scaleType, a->prKey, -1) : (a->prKey > 0 ? a->prKey - 1 : 0);
         if (in->rep & BT_RIGHT) a->prTick = a->prTick + a->prSnap >= pt ? 0 : a->prTick + a->prSnap;
         if (in->rep & BT_LEFT) a->prTick = a->prTick - a->prSnap < 0 ? pt - a->prSnap : a->prTick - a->prSnap;
         if (in->down & BT_CRO) {

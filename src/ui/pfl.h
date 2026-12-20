@@ -19,7 +19,7 @@ typedef struct {
     int L, R;
 } In;
 
-enum { OV_NONE = 0, OV_CHAN, OV_MENU, OV_FILES, OV_KB, OV_SYRUM, OV_HELP, OV_CHORD, OV_GB, OV_SETTINGS, OV_THEME, OV_PATMENU, OV_COLOUR, OV_USB, OV_AUTOTGT, OV_AUTO };
+enum { OV_NONE = 0, OV_CHAN, OV_MENU, OV_FILES, OV_KB, OV_SYRUM, OV_HELP, OV_CHORD, OV_SCALE, OV_GB, OV_SETTINGS, OV_THEME, OV_PATMENU, OV_COLOUR, OV_USB, OV_AUTOTGT, OV_AUTO };
 enum { COL_CHANNEL = 0, COL_PATTERN, COL_TRACK };
 
 #define TB_H 22
@@ -194,6 +194,9 @@ void chord_input(App *a, In *in);
 int chord_count(void);
 int chord_notes(int i, int8_t *iv);
 const char *chord_name(int i);
+void scale_open(App *a);
+void scale_draw(App *a, Surf *s);
+void scale_input(App *a, In *in);
 
 enum { KB_PROJECT = 0, KB_CHANNEL, KB_PATTERN, KB_TRACK };
 

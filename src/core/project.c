@@ -303,6 +303,15 @@ uint32_t project_serialize(const Project *p, uint8_t *buf, uint32_t cap)
         chunk_end(&w, c);
     }
 
+    if (p->scaleType || p->scaleRoot || p->scaleSnap) {
+        c = chunk_begin(&w, "SCAL");
+        w8(&w, 1);
+        w8(&w, p->scaleRoot);
+        w8(&w, p->scaleType);
+        w8(&w, p->scaleSnap);
+        chunk_end(&w, c);
+    }
+
     if (w.bad || w.n + 4 > cap) return 0;
     uint32_t crc = project_crc32(buf, w.n);
     w32(&w, crc);
@@ -605,6 +614,14 @@ static ProjectResult load_v3(Project *out, const uint8_t *b, uint32_t n)
             for (int k = 0; k < nb && !c.bad; k++) {
                 uint8_t v = r8(&c);
                 if (k < DSFL_SYR_BYTES) t->syrum[k] = v;
+            }
+        } else if (!memcmp(id, "SCAL", 4)) {
+            int ver = r8(&c);
+            if (ver == 1 && c.i + 3 <= c.n) {
+                int rt = r8(&c), sc = r8(&c), sn = r8(&c);
+                t->scaleRoot = (uint8_t)(rt < 12 ? rt : 0);
+                t->scaleType = (uint8_t)(sc < SCALE_COUNT ? sc : 0);
+                t->scaleSnap = (uint8_t)(sn ? 1 : 0);
             }
         } else if (!memcmp(id, "MIXR", 4)) {
             int cnt = r8(&c);

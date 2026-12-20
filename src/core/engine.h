@@ -131,6 +131,31 @@ int engine_arp_ticks(int rateIdx);
 const char *engine_arp_rate_name(int rateIdx);
 const char *engine_arp_mode_name(int mode);
 
+enum {
+    SCALE_OFF = 0,
+    SCALE_MAJOR,
+    SCALE_MINOR,
+    SCALE_HARM_MIN,
+    SCALE_MEL_MIN,
+    SCALE_MAJ_PENT,
+    SCALE_MIN_PENT,
+    SCALE_BLUES,
+    SCALE_DORIAN,
+    SCALE_PHRYGIAN,
+    SCALE_PHRYG_DOM,
+    SCALE_LYDIAN,
+    SCALE_MIXOLYDIAN,
+    SCALE_COUNT
+};
+const char *engine_note_name(int pc);
+const char *engine_scale_name(int scale);
+const char *engine_scale_short(int scale);
+uint16_t engine_scale_mask(int scale);
+int engine_scale_has(int root, int scale, int key);
+int engine_scale_is_root(int root, int scale, int key);
+int engine_scale_step(int root, int scale, int key, int dir);
+int engine_scale_snap(int root, int scale, int key);
+
 typedef struct {
     uint16_t bpm;
     uint8_t swing;
@@ -145,6 +170,9 @@ typedef struct {
     uint8_t revDamp;
     uint16_t plMute;
     uint8_t metro;
+    uint8_t scaleRoot;
+    uint8_t scaleType;
+    uint8_t scaleSnap;
     char name[16];
     uint16_t loopStart, loopEnd;
     uint16_t playFrom;

@@ -283,9 +283,126 @@ void chord_input(App *a, In *in)
 {
     if (in->rep & BT_UP) a->chord = (a->chord + NCHORDS - 1) % NCHORDS;
     if (in->rep & BT_DOWN) a->chord = (a->chord + 1) % NCHORDS;
+    if (in->lTap || in->rTap) {
+        scale_open(a);
+        return;
+    }
     if (in->down & (BT_CRO | BT_CIR | BT_TRI)) {
         a->overlay = OV_NONE;
         if (in->down & BT_CRO) app_status(a, k_chords[a->chord].name);
+    }
+}
+
+#define SC_X 286
+#define SC_Y 40
+#define SC_W 186
+#define SC_VIS 10
+#define SC_RH 14
+#define SC_VX (SC_X + 102)
+#define SC_VW 78
+#define SC_ITEMS (SCALE_COUNT + 2)
+
+static void scale_snap_cursor(App *a)
+{
+    Project *p = &a->proj;
+    if (p->scaleType != SCALE_OFF && p->scaleSnap) {
+        a->prKey = engine_scale_snap(p->scaleRoot, p->scaleType, a->prKey);
+        if (a->prKey < a->prLowKey) a->prLowKey = a->prKey;
+        if (a->prKey >= a->prLowKey + 20) a->prLowKey = a->prKey - 19;
+    }
+}
+
+void scale_open(App *a)
+{
+    a->overlay = OV_SCALE;
+    a->ovSel = 2 + a->proj.scaleType;
+    a->ovScroll = ui_keep_visible(a->proj.scaleType, 0, SC_VIS, SCALE_COUNT);
+}
+
+void scale_draw(App *a, Surf *s)
+{
+    Project *p = &a->proj;
+    int y0 = SC_Y + TITLE_H + 4;
+    int ly = y0 + 38;
+    int h = ly + SC_VIS * SC_RH + 4 - SC_Y;
+    ui_dialog(s, SC_X, SC_Y, SC_W, h, "Scale highlighting");
+
+    char b[24];
+    for (int r = 0; r < 2; r++) {
+        int y = y0 + r * 16, cur = a->ovSel == r;
+        if (cur) gfx_fill(s, SC_X + 4, y, SC_W - 8, 15, HEXC(0x4A555C));
+        ui_text_box(s, F_SMALL, SC_X + 10, y, SC_VX - SC_X - 14, 15, r == 0 ? "Root" : "Snap to scale", cur ? HEXC(0xFFC27A) : C_TEXT, AL_L);
+        if (r == 0) snprintf(b, sizeof(b), cur ? "\x1A %s \x1B" : "%s", engine_note_name(p->scaleRoot));
+        else snprintf(b, sizeof(b), cur ? "\x1A %s \x1B" : "%s", p->scaleSnap ? "on" : "off");
+        Col vc = cur ? C_ACCENT : (r == 1 && p->scaleSnap ? C_ACCENT : C_LCD_TXT);
+        ui_lcd(s, SC_VX, y, SC_VW, 14, b, vc);
+    }
+    gfx_hline(s, SC_X + 6, y0 + 34, SC_W - 12, C_LINE);
+    audit_line(SC_X + 6, y0 + 34, SC_W - 12, 1, "scale divider");
+
+    if (a->ovSel >= 2) a->ovScroll = ui_keep_visible(a->ovSel - 2, a->ovScroll, SC_VIS, SCALE_COUNT);
+    for (int r = 0; r < SC_VIS && a->ovScroll + r < SCALE_COUNT; r++) {
+        int i = a->ovScroll + r, y = ly + r * SC_RH;
+        int cur = a->ovSel == i + 2, active = p->scaleType == i;
+        if (cur) gfx_fill(s, SC_X + 4, y, SC_W - 18, SC_RH, HEXC(0x55626A));
+        else if (r & 1) gfx_fill(s, SC_X + 4, y, SC_W - 18, SC_RH, C_WINBG2);
+        ui_text_box(s, F_SMALL, SC_X + 10, y, SC_W - 36, SC_RH, engine_scale_name(i),
+            cur ? HEXC(0xFFC27A) : active ? C_ACCENT : C_TEXT, AL_L);
+        if (active) {
+            gfx_fill(s, SC_X + SC_W - 22, y + 5, 4, 4, C_ACCENT);
+            audit_inside(SC_X + SC_W - 22, y + 5, 4, 4, SC_X + 4, y, SC_W - 18, SC_RH, 1, "active scale dot");
+        }
+    }
+    ui_scroll(s, SC_X + SC_W - 10, ly, SC_VIS * SC_RH, a->ovScroll, SC_VIS, SCALE_COUNT);
+}
+
+void scale_input(App *a, In *in)
+{
+    Project *p = &a->proj;
+    if (in->rep & BT_UP) a->ovSel = (a->ovSel + SC_ITEMS - 1) % SC_ITEMS;
+    if (in->rep & BT_DOWN) a->ovSel = (a->ovSel + 1) % SC_ITEMS;
+    if (in->lTap || in->rTap) {
+        scale_snap_cursor(a);
+        a->overlay = OV_CHORD;
+        if (a->chord < 0 || a->chord >= chord_count()) a->chord = 0;
+        return;
+    }
+    int d = (in->rep & BT_RIGHT) ? 1 : (in->rep & BT_LEFT) ? -1 : 0;
+    if (d) {
+        if (a->ovSel == 1) {
+            p->scaleSnap = (uint8_t)(d > 0 ? 1 : 0);
+            scale_snap_cursor(a);
+        } else {
+            p->scaleRoot = (uint8_t)((p->scaleRoot + 12 + d) % 12);
+            scale_snap_cursor(a);
+        }
+        a->dirty = 1;
+    }
+    if (in->down & BT_CRO) {
+        if (a->ovSel == 0) {
+            p->scaleRoot = (uint8_t)((p->scaleRoot + 1) % 12);
+            scale_snap_cursor(a);
+            a->dirty = 1;
+        } else if (a->ovSel == 1) {
+            p->scaleSnap ^= 1;
+            scale_snap_cursor(a);
+            a->dirty = 1;
+        } else {
+            p->scaleType = (uint8_t)(a->ovSel - 2);
+            scale_snap_cursor(a);
+            a->dirty = 1;
+            a->overlay = OV_NONE;
+            char msg[48];
+            if (p->scaleType == SCALE_OFF) snprintf(msg, sizeof(msg), "Scale highlighting off");
+            else snprintf(msg, sizeof(msg), "Scale: %s %s%s", engine_note_name(p->scaleRoot), engine_scale_name(p->scaleType),
+                p->scaleSnap ? " (snap)" : "");
+            app_status(a, msg);
+        }
+        return;
+    }
+    if (in->down & (BT_CIR | BT_TRI)) {
+        scale_snap_cursor(a);
+        a->overlay = OV_NONE;
     }
 }
 
@@ -311,7 +428,7 @@ static const HelpPage k_help[] = {
           { "\x06", "Length \x1F, velocity \x1E" }, { "\x13+\x05", "Move the note under the cursor" },
           { "\x13+\x0E", "On a note: slide into it" }, { "\x12+\x18\x19", "Octave" }, { "\x12+\x1A\x1B", "Snap" },
           { "\x12+\x0E", "Snap on / off (move notes off the grid)" },
-          { "\x10", "Chord stamp: major, minor, 7ths, 9ths..." } } },
+          { "\x10  \x12+\x10", "Chord stamp,  scale highlight & lock" } } },
     { "Playlist", "Arrange patterns into the song.",
         { { "\x18\x19  \x1A\x1B", "Track,  bar" }, { "\x0E  \x0F", "Place the pattern,  delete the clip" },
           { "\x12+\x18\x19", "Pick the pattern (list on the left)" },

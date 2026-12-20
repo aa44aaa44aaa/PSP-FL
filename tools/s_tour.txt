@@ -160,6 +160,24 @@ tap sq
 wait 40
 shot 21_roll_playing
 tap sq
+hold l tri 2
+wait 3
+tap down
+tap down
+tap right
+tap right
+wait 3
+shot 21b_scale_dialog
+tap up
+tap up
+tap up
+tap x
+tap down
+tap down
+tap down
+tap x
+wait 160
+shot 21c_roll_scale
 tap r
 wait 3
 shot 22_playlist
